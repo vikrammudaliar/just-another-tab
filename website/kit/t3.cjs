@@ -1,0 +1,12 @@
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');
+(async()=>{const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const U=process.env.U||'http://localhost:8810/b/index.html';
+const p=await b.newPage({viewport:{width:1366,height:768}});p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,300)));p.on('console',c=>c.type()==='error'&&console.log(c.text()));p.on('requestfailed',r=>console.log('FAILED',r.url().slice(-60),r.failure().errorText));p.on('response',r=>r.status()>=400&&console.log(r.status(),r.url()));let kb=0;p.on('response',async r=>{try{kb+=(await r.body()).length/1024}catch{}});
+await p.goto(U);await p.waitForTimeout(5000);console.log('after prepare KB',Math.round(kb));
+const r=await p.evaluate(async()=>{const max=document.documentElement.scrollHeight-innerHeight;let last=performance.now(),bins={};await new Promise(done=>{const t0=last;(function f(t){const d=t-last;last=t;const y=(scrollY/innerHeight).toFixed(0);(bins[y]??=[]).push(d);const q=(t-t0)/40000;scrollTo(0,q*max);q<1?requestAnimationFrame(f):done()})(last)});return Object.fromEntries(Object.entries(bins).map(([k,v])=>[k,Math.round(v.reduce((a,b)=>a+b)/v.length)]))});console.log(JSON.stringify(r),'KB',Math.round(kb));
+await p.click('.nav .all');await p.waitForTimeout(2500);await p.screenshot({path:'/tmp/v-0.png'});
+await p.click('.names a[href="#t-rangoli"]');await p.waitForTimeout(2500);await p.screenshot({path:'/tmp/v-1.png'});
+await p.click('#t-rangoli .open');await p.waitForTimeout(12000);console.log('open lands',await p.evaluate(()=>(scrollY/innerHeight).toFixed(2)));await p.screenshot({path:'/tmp/v-2.png'});
+await p.click('#another');await p.waitForTimeout(6000);await p.screenshot({path:'/tmp/v-3.png'});
+await p.evaluate(()=>document.querySelector('.skip').focus());await p.keyboard.press('Enter');await p.waitForTimeout(3500);await p.screenshot({path:'/tmp/v-4.png'});
+await p.setViewportSize({width:1100,height:820});await p.waitForTimeout(1500);await p.screenshot({path:'/tmp/v-5.png'});await p.close();
+const q=await b.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});q.on('pageerror',e=>console.log('RM',e.message));await q.goto(U);await q.waitForTimeout(3000);let i=6;for(const y of [6.8,14.4,16.5,20]){await q.evaluate(y=>scrollTo(0,y*innerHeight),y);await q.waitForTimeout(1800);await q.screenshot({path:`/tmp/v-${i++}.png`})}await b.close()})()

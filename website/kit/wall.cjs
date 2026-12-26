@@ -1,0 +1,7 @@
+// clicks tiles on the wall and the name buttons, and says which world the live tab then shows; "touch" does it as a phone
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');const touch=process.argv[2]==='touch';
+(async()=>{const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+await Promise.all(process.argv.slice(touch?3:2).map(async a=>{const [id,at]=a.split('@');const c=await b.newContext(touch?{viewport:{width:360,height:740},isMobile:true,hasTouch:true}:{viewport:{width:1366,height:768}});const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('response',r=>r.status()>=400&&console.log(r.status(),r.url()));
+await p.goto('http://localhost:8810/p/index.html');await p.waitForTimeout(4000);await p.evaluate(y=>scrollTo(0,y*innerHeight),+(at||3.5));await p.waitForTimeout(2500);
+await p.click(at?`.tag[data-open=${id}]`:`#w-wall [data-open=${id}]`,{timeout:20000});await p.waitForTimeout(12000);
+const f=p.frames().find(f=>/tab\.html/.test(f.url()));console.log(a,'y',await p.evaluate(()=>(scrollY/innerHeight).toFixed(2)),f?await f.evaluate(()=>JSON.stringify([JSON.parse(localStorage.getItem('just-another-tab:settings')||'{}').batterySaver,document.documentElement.dataset.theme||document.body.dataset.theme||document.body.className])):'no tab',touch?await p.evaluate(()=>[document.documentElement.scrollWidth-innerWidth]):'');await p.screenshot({path:`/tmp/w-${id}.png`,timeout:60000});await c.close()}));await b.close()})()

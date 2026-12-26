@@ -1,0 +1,11 @@
+{
+  "name": "justanothertab",
+  "account_id": "cc97a29a2fc346226efe733879ba883f",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" },
+  "routes": [
+    { "pattern": "justanothertab.com/*", "zone_name": "justanothertab.com" },
+    { "pattern": "www.justanothertab.com/*", "zone_name": "justanothertab.com" }
+  ],
+  "workers_dev": true
+}

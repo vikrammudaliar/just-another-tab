@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Just Another Tab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Every new tab opens on a living world that keeps your hours, your seasons and your weather. Free for Chrome, Edge, Brave, Arc and Firefox.">
+<meta name="theme-color" content="#0b0920">
+<meta property="og:title" content="A new tab, painted in light.">
+<meta property="og:description" content="Every new tab opens on a living world that keeps your hours, your seasons and your weather.">
+<meta property="og:url" content="https://justanothertab.com/">
+<link rel="canonical" href="https://justanothertab.com/">
+<meta property="og:image" content="https://justanothertab.com/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="kit/app/icons/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/sea.webp" as="image">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Just Another Tab","applicationCategory":"BrowserApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS","description":"A new tab that opens on a living world, in step with your own sky.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<a class="skip" href="#keep">Skip to install</a>
+
+<div class="stage" id="stage">
+  <div class="world" id="w-sea"><video id="v-sea" muted loop playsinline preload="none" poster="img/sea.webp" src="film/clay.mp4"></video><u id="dim"></u><p class="clock" id="clock" aria-hidden="true"></p><div id="tab"></div><div id="swap" aria-hidden="true"></div></div>
+  <div class="world" id="w-day">
+    <i class="sky dawn"></i><i class="sky noon"></i><i class="sky dusk"></i><i class="sky dark"></i>
+    <b id="sun"></b>
+    <img class="land" data-src="img/land-dawn.webp" alt=""><img class="land" data-src="img/land-day.webp" alt=""><img class="land" data-src="img/land-dusk.webp" alt=""><img class="land" data-src="img/land-night.webp" alt="">
+  </div>
+  <div class="world" id="w-wall"><div class="tiles"><button type="button" data-open="clay"><img src="img/wall/clay.webp" alt="" loading="lazy" decoding="async" width="420" height="247"><span>Ocean of light</span></button><button type="button" data-open="koi"><img src="img/wall/koi.webp" alt="" loading="lazy" decoding="async" width="420" height="247"><span>Koi pond</span></button><button type="button" data-open="cozy"><img src="img/wall/cozy.webp" alt="" loading="lazy" decoding="async" width="420" height="247"><span>Cozy room</span></button><button type="button" data-open="plush"><img src="img/wall/plush.webp" alt="" loading="lazy" decoding="async" width="420" height="247"><span>Knitted world</span></button><button type="button" data-open="glass"><img src="img/wall/glass.webp" alt="" loading="lazy" decoding="async" width="420" height="247"><span>Glass garden</span></button><button type="button" data-open="sky"><img src="img/wall/sky.webp" alt="" loading="lazy" decoding="async" width="420" height="247"><span>Night sky</span></button><button type="button" data-open="sand"><img src="img/wall/sand.webp" alt="" loading="lazy" decoding="async" width="420" height="247"><span>Falling sand</span></button><button type="button" data-open="tinycity"><img src="img/wall/tinycity.webp" alt="" loading="lazy" decoding="async" width="420" height="247"><span>Tiny city</span></button><button type="button" data-open="rangoli"><img src="img/wall/rangoli.webp" alt="" loading="lazy" decoding="async" width="420" height="247"><span>90s village</span></button><button type="button" data-open="silhouette"><img src="img/wall/silhouette.webp" alt="" loading="lazy" decoding="async" width="420" height="247"><span>Silhouettes</span></button><button type="button" data-open="clockwork"><img src="img/wall/clockwork.webp" alt="" loading="lazy" decoding="async" width="420" height="247"><span>Clockwork</span></button><button type="button" data-open="lowpoly"><img src="img/wall/lowpoly.webp" alt="" loading="lazy" decoding="async" width="420" height="247"><span>Poly forest</span></button><button type="button" data-open="mountains"><img src="img/wall/mountains.webp" alt="" loading="lazy" decoding="async" width="420" height="247"><span>Misty peaks</span></button><button type="button" data-open="ink"><img src="img/wall/ink.webp" alt="" loading="lazy" decoding="async" width="420" height="247"><span>Ink lake</span></button><button type="button" data-open="wash"><img src="img/wall/wash.webp" alt="" loading="lazy" decoding="async" width="420" height="247"><span>Watercolour lake</span></button><button type="button" data-open="paper"><img src="img/wall/paper.webp" alt="" loading="lazy" decoding="async" width="420" height="247"><span>Paper lighthouse</span></button><button type="button" data-open="dotcity"><img src="img/wall/dotcity.webp" alt="" loading="lazy" decoding="async" width="420" height="247"><span>Dot city</span></button><button type="button" data-open="shadow"><img src="img/wall/shadow.webp" alt="" loading="lazy" decoding="async" width="420" height="247"><span>Shadow wall</span></button><button type="button" data-open="ferroclock"><img src="img/wall/ferroclock.webp" alt="" loading="lazy" decoding="async" width="420" height="247"><span>Ferrofluid clock</span></button><button type="button" data-open="random" class="any"><i>?</i><span>Surprise me</span></button></div></div>
+  <div class="world" id="w-seasons"><video id="v-seasons" muted loop playsinline preload="none" data-poster="img/seasons.webp" data-film="film/seasons.mp4"></video><u class="shade"></u></div>
+  <div class="world" id="w-pond"><video id="v-pond" muted loop playsinline preload="none" poster="img/pond.webp" src="film/koi.mp4"></video></div>
+  <div class="world" id="w-wool"><img data-src="img/wool-day.webp" alt=""></div>
+  <div class="world" id="w-glass"><video id="v-glass" muted loop playsinline preload="none" data-poster="img/glass.webp" data-film="film/glass.mp4"></video></div>
+  <div class="world" id="w-koi"><video id="v-koi" muted loop playsinline preload="none" data-poster="img/deep.webp" data-film="film/deep.mp4"></video></div>
+  <div class="world" id="w-sand"><video id="v-sand" muted loop playsinline preload="none" data-poster="img/sand.webp" data-film="film/sand.mp4"></video></div>
+  <div class="world" id="w-city"><video id="v-city" muted loop playsinline preload="none" data-poster="img/cityd.webp" data-film="film/cityd.mp4"></video></div>
+  <div class="world" id="w-dark"><video id="v-dark" muted loop playsinline preload="none" data-poster="img/cityn.webp" data-film="film/cityn.mp4"></video></div>
+  <div class="world" id="w-works"><video id="v-works" muted loop playsinline preload="none" data-poster="img/works.webp" data-film="film/works.mp4"></video><u class="shade"></u></div>
+  <div class="world" id="w-cozy"><video id="v-cozy" muted loop playsinline preload="none" data-poster="img/cozy.webp" data-film="film/cozy.mp4"></video><u class="shade"></u></div>
+  <div class="world" id="w-stars"><video id="v-stars" muted loop playsinline preload="none" data-poster="img/sky.webp" data-film="film/sky.mp4"></video><u class="shade"></u></div>
+  <div class="world" id="w-rangoli"><video muted loop playsinline preload="none" data-poster="img/r-rangoli.webp" data-film="film/r-rangoli.mp4"></video><u class="shade"></u></div>
+  <div class="world" id="w-paper"><video muted loop playsinline preload="none" data-poster="img/r-paper.webp" data-film="film/r-paper.mp4"></video></div>
+  <div class="world" id="w-dotcity"><video muted loop playsinline preload="none" data-poster="img/r-dotcity.webp" data-film="film/r-dotcity.mp4"></video><u class="shade"></u></div>
+  <div class="world" id="w-ink"><video muted loop playsinline preload="none" data-poster="img/r-ink.webp" data-film="film/r-ink.mp4"></video><u class="shade pale"></u></div>
+  <div class="world" id="w-lowpoly"><video muted loop playsinline preload="none" data-poster="img/r-lowpoly.webp" data-film="film/r-lowpoly.mp4"></video><u class="shade"></u></div>
+  <div class="world" id="w-wash"><video muted loop playsinline preload="none" data-poster="img/r-wash.webp" data-film="film/r-wash.mp4"></video></div>
+  <div class="world" id="w-ferroclock"><video muted loop playsinline preload="none" data-poster="img/r-ferroclock.webp" data-film="film/r-ferroclock.mp4"></video><u class="shade"></u></div>
+  <div class="world" id="w-shadow"><video muted loop playsinline preload="none" data-poster="img/r-shadow.webp" data-film="film/r-shadow.mp4"></video></div>
+  <div class="world" id="w-mountains"><video muted loop playsinline preload="none" data-poster="img/r-mountains.webp" data-film="film/r-mountains.mp4"></video><u class="shade pale"></u></div>
+  <div class="world" id="w-list"></div>
+  <div class="world" id="w-ui"><img data-src="img/tab.webp" alt=""></div>
+  <div class="world" id="w-night"><video id="v-night" muted loop playsinline preload="none" poster="img/night.webp" src="film/night.mp4"></video></div>
+  <canvas id="c-stag" aria-hidden="true"></canvas>
+  <canvas id="c-koi" aria-hidden="true"></canvas>
+  <canvas id="c-alpaca" aria-hidden="true"></canvas>
+  <canvas id="c-light" aria-hidden="true"></canvas>
+</div>
+
+<header class="nav">
+  <a class="mark" href="#top" aria-label="Just Another Tab"><svg viewBox="0 0 64 26" aria-hidden="true"><path d="M2 23L14 11.5l7 6L33.5 3.5 47 18l5.5-5L62 23"/></svg><span>just another tab</span></a>
+  <a class="all" href="#wall">All 19 worlds</a>
+  <a class="btn small" data-cta="nav" href="#keep">Add to Chrome</a>
+</header>
+
+<main id="main">
+  <section id="top"><div class="pin left">
+    <h1>A new tab, painted in&nbsp;light.</h1>
+    <p>Nineteen living worlds, one for every new tab: a whale made of light, a pond of koi, a village at night, a watch you can step inside.</p>
+    <a class="btn" data-cta="hero" href="#keep">Add to Chrome</a>
+  </div></section>
+
+  <section id="live"><div class="pin try">
+    <h2>This is the real one. <span>Click a whale.</span></h2>
+    <button class="btn" id="another" type="button">Open another</button>
+  </div></section>
+
+  <section id="wall"><div class="pin left">
+    <h2>Nineteen worlds.</h2>
+    <p>Pick one and it opens. Or let each new tab surprise you.</p>
+  </div></section>
+
+  <section id="hours"><div class="pin top">
+    <p class="time" id="time" aria-hidden="true"></p>
+    <div class="ground"><button class="tag" type="button" data-open="silhouette"><b>Silhouettes</b> <span>Open it</span></button><h2>It keeps your hours.</h2>
+    <p class="line" id="sunline">When your sun goes down, so does the one in your tab.</p></div>
+  </div></section>
+
+  <section id="seasons"><div class="pin top">
+    <div class="ground"><button class="tag" type="button" data-open="plush"><b>Knitted world</b> <span>Open it</span></button><h2>Your seasons, your weather.</h2>
+    <p class="line">Tell it your city. When it rains out there, it rains in here.</p></div>
+  </div></section>
+
+  <section id="rare"><div class="pin left">
+    <h2>One new tab in twelve has a&nbsp;visitor.</h2>
+    <p>A white stag. A dragon made of wool. A great golden whale. They don't stay long.</p>
+  </div></section>
+
+  <section id="worlds"><div class="pin low">
+    <h2>Click one, and it&nbsp;answers.</h2>
+  </div></section>
+
+  <section id="fruit"><div class="pin over ink">
+    <button class="tag" type="button" data-open="glass"><b>Glass garden</b> <span>Open it</span></button>
+    <h2>Go on, click the&nbsp;fruit.</h2>
+    <p>The pomegranate scatters its seeds. The corn pops. The pumpkin lights up.</p>
+  </div></section>
+
+  <section id="feed"><div class="pin over">
+    <button class="tag" type="button" data-open="koi"><b>Koi pond</b> <span>Open it</span></button>
+    <h2>Feed the&nbsp;koi.</h2>
+    <p>Click the water and they come.<br>Click one, and it leaps.</p>
+  </div></section>
+
+  <section id="dunes"><div class="pin over ink">
+    <button class="tag" type="button" data-open="sand"><b>Falling sand</b> <span>Open it</span></button>
+    <h2>Every minute falls as&nbsp;sand.</h2>
+    <p>The dunes grow where it lands, one grain at a time.</p>
+  </div></section>
+
+  <section id="town"><div class="pin oval">
+    <button class="tag" type="button" data-open="tinycity"><b>Tiny city</b> <span>Open it</span></button>
+    <h2 class="by-day">White by&nbsp;day.</h2><p class="h2 by-night">Black by&nbsp;night.</p>
+  </div></section>
+
+  <section id="watch"><div class="pin dial">
+    <button class="tag" type="button" data-open="clockwork"><b>Clockwork</b> <span>Open it</span></button>
+    <h2>Inside the&nbsp;watch.</h2>
+    <p>Its wheels keep your time. Click the beetle, and it opens.</p>
+  </div></section>
+
+  <section id="window"><div class="pin top">
+    <div class="ground"><button class="tag" type="button" data-open="cozy"><b>Cozy room</b> <span>Open it</span></button><h2>A window, a lamp, a cat.</h2>
+    <p class="line">The weather in the window is yours. The cat likes to be stroked.</p></div>
+  </div></section>
+
+  <section id="stars"><div class="pin top">
+    <div class="ground"><button class="tag" type="button" data-open="sky"><b>Night sky</b> <span>Open it</span></button><h2>The real sky, over you.</h2>
+    <p class="line">Click a star, and the telescope turns to it.</p></div>
+  </div></section>
+
+  <section id="r-rangoli" class="reel"><div class="pin top">
+    <div class="ground"><button class="tag" type="button" data-open="rangoli"><b>90s village</b> <span>Open it</span></button><h2>One television for the whole&nbsp;lane.</h2>
+    <p class="line">An Indian village in the nineties. Click anyone, and they answer.</p></div>
+  </div></section>
+
+  <section id="r-paper" class="reel"><div class="pin top ink">
+    <div class="ground"><button class="tag" type="button" data-open="paper"><b>Paper lighthouse</b> <span>Open it</span></button><h2>A coast cut from&nbsp;paper.</h2>
+    <p class="line">Click the sea and dolphins leap. At night the beam comes round.</p></div>
+  </div></section>
+
+  <section id="r-dotcity" class="reel"><div class="pin top">
+    <div class="ground"><button class="tag" type="button" data-open="dotcity"><b>Dot city</b> <span>Open it</span></button><h2>A city made of&nbsp;dots.</h2>
+    <p class="line">Click the road and the car hops. Click the sky for fireworks.</p></div>
+  </div></section>
+
+  <section id="r-ink" class="reel"><div class="pin top ink">
+    <div class="ground"><button class="tag" type="button" data-open="ink"><b>Ink lake</b> <span>Open it</span></button><h2>One drop of&nbsp;ink.</h2>
+    <p class="line">Click, and it soaks into the paper. The fisherman does not mind.</p></div>
+  </div></section>
+
+  <section id="r-lowpoly" class="reel"><div class="pin top">
+    <div class="ground"><button class="tag" type="button" data-open="lowpoly"><b>Poly forest</b> <span>Open it</span></button><h2>Every leaf has&nbsp;corners.</h2>
+    <p class="line">A different land each season. Click the deer, the fox, the trees.</p></div>
+  </div></section>
+
+  <section id="r-wash" class="reel"><div class="pin top ink">
+    <div class="ground"><button class="tag" type="button" data-open="wash"><b>Watercolour lake</b> <span>Open it</span></button><h2>The paint is still&nbsp;wet.</h2>
+    <p class="line">Click, and a drop of colour blooms above the lake.</p></div>
+  </div></section>
+
+  <section id="r-ferroclock" class="reel"><div class="pin top">
+    <div class="ground"><button class="tag" type="button" data-open="ferroclock"><b>Ferrofluid clock</b> <span>Open it</span></button><h2>The time, in liquid&nbsp;metal.</h2>
+    <p class="line">Your pointer is the magnet. Hold it over the pool, and pull.</p></div>
+  </div></section>
+
+  <section id="r-shadow" class="reel"><div class="pin top ink">
+    <div class="ground"><button class="tag" type="button" data-open="shadow"><b>Shadow wall</b> <span>Open it</span></button><h2>Morning, on a&nbsp;wall.</h2>
+    <p class="line">A branch, a cat, someone cycling by. Click for a gust of wind.</p></div>
+  </div></section>
+
+  <section id="r-mountains" class="reel"><div class="pin top ink">
+    <div class="ground"><button class="tag" type="button" data-open="mountains"><b>Misty peaks</b> <span>Open it</span></button><h2>Somewhere very&nbsp;quiet.</h2>
+    <p class="line">Click the sky for the eagle, or the snow for an avalanche.</p></div>
+  </div></section>
+
+  <section id="all">
+    <header><h2>All nineteen, up&nbsp;close.</h2><p class="names"><a href="#t-clay">Ocean of light</a>, <a href="#t-koi">Koi pond</a>, <a href="#t-cozy">Cozy room</a>, <a href="#t-plush">Knitted world</a>, <a href="#t-glass">Glass garden</a>, <a href="#t-sky">Night sky</a>, <a href="#t-sand">Falling sand</a>, <a href="#t-tinycity">Tiny city</a>, <a href="#t-rangoli">90s village</a>, <a href="#t-silhouette">Silhouettes</a>, <a href="#t-clockwork">Clockwork</a>, <a href="#t-lowpoly">Poly forest</a>, <a href="#t-mountains">Misty peaks</a>, <a href="#t-ink">Ink lake</a>, <a href="#t-wash">Watercolour lake</a>, <a href="#t-paper">Paper lighthouse</a>, <a href="#t-dotcity">Dot city</a>, <a href="#t-shadow">Shadow wall</a> and <a href="#t-ferroclock">Ferrofluid clock</a>.</p></header>
+    <article id="t-clay" data-id="clay" data-look="dusk/summer"><img src="img/scenes/clay-b.webp" loading="lazy" decoding="async" alt="">
+      <h3>Ocean of light</h3><p>A sea at the blue hour, drawn with light as in a long exposure. A ring holds the sun by day and the real moon by night.</p><p class="do">Click a whale and it sings and leaps.</p><p class="rare"><b>Once in a while:</b> a fleet of paper boats, the northern lights, a golden whale.</p>
+      <button class="open" type="button" data-open="clay" aria-label="Open Ocean of light in the live tab">Open it</button></article>
+    <article id="t-koi" data-id="koi" data-look="day/summer"><img src="img/scenes/koi-b.webp" loading="lazy" decoding="async" alt="">
+      <h3>Koi pond</h3><p>A pond from above. The water bends what you see, and the season’s trees lie reflected in it.</p><p class="do">Click the water to feed the koi, or click one and it leaps.</p><p class="rare"><b>Once in a while:</b> an old turtle with a garden on its back, a koi that became a dragon.</p>
+      <button class="open" type="button" data-open="koi" aria-label="Open Koi pond in the live tab">Open it</button></article>
+    <article id="t-cozy" data-id="cozy" data-look="dusk/autumn"><img src="img/scenes/cozy-b.webp" loading="lazy" decoding="async" alt="">
+      <h3>Cozy room</h3><p>A lamplit desk by a window onto your own weather, with a record turning, a mug of cocoa and a ginger cat. Rain runs down the glass.</p><p class="do">Stroke the cat, switch the lamp, stop the record.</p><p class="rare"><b>Once in a while:</b> an owl at the window, a toy train, the northern lights.</p>
+      <button class="open" type="button" data-open="cozy" aria-label="Open Cozy room in the live tab">Open it</button></article>
+    <article id="t-plush" data-id="plush" data-look="day/autumn"><img src="img/scenes/plush-b.webp" loading="lazy" decoding="async" alt="">
+      <h3>Knitted world</h3><p>Hills, seas and animals knitted stitch by stitch, in a new land each season. They wear scarves in the cold.</p><p class="do">Click an animal and it answers.</p><p class="rare"><b>Once in a while:</b> a woollen dragon, a golden sheep, a whale in the sky.</p>
+      <button class="open" type="button" data-open="plush" aria-label="Open Knitted world in the live tab">Open it</button></article>
+    <article id="t-glass" data-id="glass" data-look="day/autumn"><img src="img/scenes/glass-b.webp" loading="lazy" decoding="async" alt="">
+      <h3>Glass garden</h3><p>Flowers, fruit and birds in blown glass. They swell into shape, still glowing, as the tab opens.</p><p class="do">Click a fruit. The orange peels, the corn pops.</p><p class="rare"><b>Once in a while:</b> a golden hummingbird, a cloud of butterflies, a balloon.</p>
+      <button class="open" type="button" data-open="glass" aria-label="Open Glass garden in the live tab">Open it</button></article>
+    <article id="t-sky" data-id="sky" data-look="night/summer"><img src="img/scenes/sky-b.webp" loading="lazy" decoding="async" alt="">
+      <h3>Night sky</h3><p>The real sky over you, now, mirrored in a mountain lake: two thousand stars, the Milky Way, the moon and planets where they truly are.</p><p class="do">Click a star and the telescope turns to it. Hold the sky and it wheels.</p><p class="rare"><b>Once in a while:</b> a comet, a storm of meteors, a total eclipse.</p>
+      <button class="open" type="button" data-open="sky" aria-label="Open Night sky in the live tab">Open it</button></article>
+    <article id="t-sand" data-id="sand" data-look="day/summer"><img src="img/scenes/sand-b.webp" loading="lazy" decoding="async" alt="">
+      <h3>Falling sand</h3><p>Great dunes in bold colours, shaped grain by grain by the sand that falls on them. The time is written in sand too.</p><p class="do">Click a dune and it grows. Hold to raise a peak.</p><p class="rare"><b>Once in a while:</b> a camel caravan, a mirage, a tornado.</p>
+      <button class="open" type="button" data-open="sand" aria-label="Open Falling sand in the live tab">Open it</button></article>
+    <article id="t-tinycity" data-id="tinycity" data-look="day/summer"><img src="img/scenes/tinycity-b.webp" loading="lazy" decoding="async" alt="">
+      <h3>Tiny city</h3><p>A model town, all white by day and all black by night. The time is a set of swimming pools, with people in them.</p><p class="do">Click a building to pour colour over it.</p><p class="rare"><b>Once in a while:</b> a rubber duck as big as a house, a wind-up dinosaur.</p>
+      <button class="open" type="button" data-open="tinycity" aria-label="Open Tiny city in the live tab">Open it</button></article>
+    <article id="t-rangoli" data-id="rangoli" data-look="night/postmonsoon"><img src="img/scenes/rangoli-b.webp" loading="lazy" decoding="async" alt="">
+      <h3>90s village</h3><p>An Indian village in the nineties, seen from a rooftop: charpais on the terrace, a tea stall, and one television for the whole lane.</p><p class="do">Click anyone, or anything, and it answers.</p><p class="rare"><b>Once in a while:</b> the night train, kites, a power cut.</p>
+      <button class="open" type="button" data-open="rangoli" aria-label="Open 90s village in the live tab">Open it</button></article>
+    <article id="t-silhouette" data-id="silhouette" data-look="dusk/autumn"><img src="img/scenes/silhouette-b.webp" loading="lazy" decoding="async" alt="">
+      <h3>Silhouettes</h3><p>Animals cut from ink under a great sun or a cratered moon: savanna, jungle, forest, snow, blossom, by season.</p><p class="do">Click one. A lion roars, a wolf howls.</p><p class="rare"><b>Once in a while:</b> a white stag, a snow leopard, the northern lights.</p>
+      <button class="open" type="button" data-open="silhouette" aria-label="Open Silhouettes in the live tab">Open it</button></article>
+    <article id="t-clockwork" data-id="clockwork" data-look="dusk/summer"><img src="img/scenes/clockwork-b.webp" loading="lazy" decoding="async" alt="">
+      <h3>Clockwork</h3><p>Inside the movement of a great watch, where the wheels really keep the time and wind-up animals live among the gears.</p><p class="do">Click a wheel to spin it, or an animal to open it. Hold to wind the spring.</p><p class="rare"><b>Once in a while:</b> a brass airship, a cuckoo, a swarm of bees.</p>
+      <button class="open" type="button" data-open="clockwork" aria-label="Open Clockwork in the live tab">Open it</button></article>
+    <article id="t-lowpoly" data-id="lowpoly" data-look="dusk/autumn"><img src="img/scenes/lowpoly-b.webp" loading="lazy" decoding="async" alt="">
+      <h3>Poly forest</h3><p>A forest cut into polygons, a different land each season, every facet lit by where the sun is. Deer graze, rabbits hop, a fox trots through.</p><p class="do">Click the animals, the water and the fires.</p><p class="rare"><b>Once in a while:</b> a white stag, a balloon, meteors.</p>
+      <button class="open" type="button" data-open="lowpoly" aria-label="Open Poly forest in the live tab">Open it</button></article>
+    <article id="t-mountains" data-id="mountains" data-look="dawn/autumn"><img src="img/scenes/mountains-b.webp" loading="lazy" decoding="async" alt="">
+      <h3>Misty peaks</h3><p>A great snow peak, a glacier winding down from it, and a valley of mist between slopes of pine.</p><p class="do">Click the sky to call the eagle, or the snow for an avalanche.</p><p class="rare"><b>Once in a while:</b> someone large and shaggy, crossing the ridge.</p>
+      <button class="open" type="button" data-open="mountains" aria-label="Open Misty peaks in the live tab">Open it</button></article>
+    <article id="t-ink" data-id="ink" data-look="day/sakura"><img src="img/scenes/ink-b.webp" loading="lazy" decoding="async" alt="">
+      <h3>Ink lake</h3><p>A fisherman on a misty lake, in black ink and one red. Now and then a fish bites.</p><p class="do">Click and a drop of ink soaks into the paper.</p>
+      <button class="open" type="button" data-open="ink" aria-label="Open Ink lake in the live tab">Open it</button></article>
+    <article id="t-wash" data-id="wash" data-look="day/sakura"><img src="img/scenes/wash-b.webp" loading="lazy" decoding="async" alt="">
+      <h3>Watercolour lake</h3><p>Jade peaks standing in mist, a waterfall, a pavilion under a pine, and a boatman poling slowly across.</p><p class="do">Click and a drop of colour blooms.</p>
+      <button class="open" type="button" data-open="wash" aria-label="Open Watercolour lake in the live tab">Open it</button></article>
+    <article id="t-paper" data-id="paper" data-look="dusk/summer"><img src="img/scenes/paper-b.webp" loading="lazy" decoding="async" alt="">
+      <h3>Paper lighthouse</h3><p>A coast in cut paper inside a shadow box, moving like stop motion. Ships pass, a whale comes up to blow, and the lighthouse sweeps its beam at night.</p><p class="do">Click the sea and dolphins leap.</p><p class="rare"><b>Once in a while:</b> a sea serpent, a ghost ship, a great folded crane.</p>
+      <button class="open" type="button" data-open="paper" aria-label="Open Paper lighthouse in the live tab">Open it</button></article>
+    <article id="t-dotcity" data-id="dotcity" data-look="night/autumn"><img src="img/scenes/dotcity-b.webp" loading="lazy" decoding="async" alt="">
+      <h3>Dot city</h3><p>A city printed in dots rolls past while a little red car drives through, further along the road as your day goes on.</p><p class="do">Click the road and the car hops. Click the sky for fireworks.</p><p class="rare"><b>Once in a while:</b> a flying saucer, a giant lizard, a cat.</p>
+      <button class="open" type="button" data-open="dotcity" aria-label="Open Dot city in the live tab">Open it</button></article>
+    <article id="t-shadow" data-id="shadow" data-look="dusk/summer"><img src="img/scenes/shadow-b.webp" loading="lazy" decoding="async" alt="">
+      <h3>Shadow wall</h3><p>Sunlight through a window falls on a plaster wall. A branch sways in it, a cat walks the sill, a bicycle goes by.</p><p class="do">Click and a gust shakes the branch.</p><p class="rare"><b>Once in a while:</b> a dragon, a balloon, somebody on a broom.</p>
+      <button class="open" type="button" data-open="shadow" aria-label="Open Shadow wall in the live tab">Open it</button></article>
+    <article id="t-ferroclock" data-id="ferroclock" data-look="night/winter"><img src="img/scenes/ferroclock-b.webp" loading="lazy" decoding="async" alt="">
+      <h3>Ferrofluid clock</h3><p>The time in magnetic liquid, black by day and glowing by night. Each minute the old digits fall into the pool and new ones rise.</p><p class="do">Your pointer is a magnet. Press and hold to pull the liquid up.</p><p class="rare"><b>Once in a while:</b> a fish made of the liquid itself.</p>
+      <button class="open" type="button" data-open="ferroclock" aria-label="Open Ferrofluid clock in the live tab">Open it</button></article>
+  </section>
+
+  <section id="tools"><div class="pin right wide">
+    <h2>It is still a new&nbsp;tab.</h2>
+    <dl class="uses">
+      <div><dt>Search</dt><dd>Your words go to your own search engine. Press / and type.</dd></div>
+      <div><dt>Shortcuts</dt><dd>Mail, calendar, anything you like, along the bottom.</dd></div>
+      <div><dt>Forecast</dt><dd>Sunrise, sunset, the moon and the next five hours.</dd></div>
+      <div><dt>Sound</dt><dd>Each world has its own. It stays off until you ask.</dd></div>
+      <div><dt>Surprise me</dt><dd>A different world in every new tab.</dd></div>
+      <div><dt>Clear view</dt><dd>Everything steps aside for the picture.</dd></div>
+    </dl>
+  </div></section>
+
+  <section id="keep"><div class="pin right">
+    <h2>See you in the next&nbsp;tab.</h2>
+    <a class="btn" data-cta="final" href="#keep">Add to Chrome</a>
+    <ul class="facts">
+      <li><b>Free</b>No account, nothing to unlock.</li>
+      <li><b>Private</b>It can't see the pages you visit.</li>
+      <li><b>Quiet</b>No feed, no news, no ads.</li>
+    </ul>
+  </div></section>
+</main>
+
+<footer>
+  <p>For Chrome, Edge, Brave, Arc and Firefox on a computer. It works offline.</p>
+  <p><a href="privacy.html">Privacy</a> <span>Weather by <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>. Cities by <a href="https://www.geonames.org/" rel="noopener">GeoNames</a>, CC BY 4.0. Icons by <a href="https://lucide.dev/license" rel="noopener">Lucide</a>. Stars from <a href="https://github.com/ofrohn/d3-celestial" rel="noopener">d3-celestial</a> and the <a href="https://github.com/astronexus/HYG-Database" rel="noopener">HYG database</a>, CC BY-SA 4.0. <a href="kit/app/fonts/OFL.txt">Font licences</a>.</span></p>
+</footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-labelledby="sheet-title" hidden>
+  <p id="sheet-title"></p><p id="sheet-note"></p>
+  <div><button class="btn" id="sheet-share" type="button" hidden>Send the link</button><a class="btn" id="sheet-mail" hidden>Email it to yourself</a><button class="btn" id="sheet-copy" type="button" hidden>Copy the link</button><button class="btn plain" id="sheet-close" type="button">Close</button></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
