@@ -1,6 +1,7 @@
 {
   "name": "just-another-tab",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "A calm new-tab page with painted and living scenes that follow your local light, weather and season.",
   "scripts": {

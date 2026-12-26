@@ -226,6 +226,10 @@ Open `newtab.html` from any local web server to work on it in a normal tab (sett
 
 [TESTING.md](TESTING.md) is the checklist for real browsers.
 
+## Licence
+
+[MIT](LICENSE), except for the files that come from others, which keep their own licences: see [THIRD-PARTY.md](THIRD-PARTY.md).
+
 ## Credits
 
 - Design after the *Elsewhere* prototype.

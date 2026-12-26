@@ -1,6 +1,6 @@
 # Licences and credits
 
-**Just Another Tab's own code, scenes, pictures and words** (everything in this kit not listed below) belong to the extension's owner and are supplied for building the website at justanothertab.com. No open-source licence has been chosen for them yet, so don't publish them elsewhere or describe them as open source.
+**Just Another Tab's own code, scenes, pictures and words** (everything in this kit not listed below) are open source under the MIT licence, (c) 2026 Vikram Mudaliar.
 
 What comes from others keeps its own licence, and the website must credit it (a line in the footer or on a credits page is enough):
 

@@ -6,7 +6,7 @@ Everything needed to submit Just Another Tab 0.17.1 to the Chrome Web Store, Mic
 
 - [ ] Host `store/privacy.html` at a public URL. Once Just Another Tab has its own repository, GitHub Pages works, for example `https://<user>.github.io/just-another-tab/privacy.html`. Put that URL in each store's privacy field.
 - [x] The contact address is in `PRIVACY.md` (run `node tools/privacy.mjs` after any change).
-- [ ] Choose a licence for the source (none is set yet). MIT is the common choice for extensions.
+- [x] The source is under the MIT licence (`LICENSE`); what comes from others is in `THIRD-PARTY.md`.
 - [ ] Check the name is free in each store (search "Just Another Tab").
 - [ ] Run through `TESTING.md` in each browser.
 
@@ -123,7 +123,7 @@ Everything needed to submit Just Another Tab 0.17.1 to the Chrome Web Store, Mic
 - **Notes for reviewers:**
   > No build step: the package is the source (plain ES modules). innerHTML is only used with escaped or constant strings (see `esc` in src/ui.js and src/details.js). Searches use `browser.search.query` with the user's default engine. Network requests go only to api.open-meteo.com and geocoding-api.open-meteo.com, only after the user sets or searches for a location. src/places.js is data (towns and cities from GeoNames), loaded only when the user picks Use my location, to name it on the device. src/icons.js is the Lucide icon set as constant SVG markup. To see the scenes without a location, open the settings (top right) and use Preview.
 - **Platforms:** desktop only. Firefox for Android cannot replace the new tab page.
-- **Licence:** the one you choose (see above).
+- **Licence:** MIT.
 
 ## Release notes, 0.17.1
 
