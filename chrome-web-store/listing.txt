@@ -1,0 +1,77 @@
+CHROME WEB STORE: WHAT GOES IN EACH FIELD
+
+== STORE LISTING ==
+
+DESCRIPTION
+Every new tab opens somewhere quieter: a painted scene that follows the real world outside your window, with a clock, a search box and your shortcuts.
+
+The light follows your sunrise and sunset. The sun travels across the sky through the day, warms into a golden hour, sinks behind the hills and gives way to a blue hour and the moon, drawn in tonight's real phase.
+
+The weather follows yours: clear, cloudy, fog, haze, dust storms, rain, snow and thunderstorms each change the scene, with rain falling in fine lines, snow drifting, grit blowing and lightning now and then.
+
+The season follows the year, in the temperate calendar or India's: snow on the high ranges in winter, plum and then cherry blossom, green summer leaves with fireflies at night, red maple in autumn; or India's misty winter mornings, spring's flame of the forest, the flame trees and golden shower of summer, the monsoon, and the night jasmine and lotuses after it.
+
+Nineteen scenes:
+• Misty peaks: a great snow peak and its ranges, a glacier winding down to a valley of mist and pines. Click the sky and an eagle comes, click the snow and an avalanche lets go. Trees turn with the season and paper lanterns rise at night. Once in a while, a ting: a yeti, a balloon, the northern lights
+• Ink lake: a fisherman on a misty lake under a seasonal branch; his boat drifts and now and then a fish bites. Click and a drop of ink soaks into the paper; cranes cross now and then; the moon glitters on the lake
+• Watercolour lake: jade peaks in mist, a falling waterfall, a pavilion under a pine and a boatman poling across the lake, in soft watercolour
+• Koi pond: a pond seen from above, its water rippling and throwing light over the pebbles below. Click the water to feed the koi, or click a koi and it leaps; hold your pointer still and they gather under it. Petals, water lilies, lotuses, frogs, floating clay lamps, maple leaves or ice by season, the season's trees reflected in the water, and rain rings across it. At night the moon lies on the pond and the koi glow
+• Paper lighthouse: a coast in cut paper inside a paper shadow box, moving like stop motion; the lighthouse sweeps its beam at night and the scene shifts as you move. Ships pass far out, and a whale now and then. Click the sea and dolphins leap
+• Falling sand: great dunes in bold colours, one behind another, shaped grain by grain by the sand that falls on them, with someone out walking along a crest. The time is written in sand: each minute crumbles, falls onto the dunes and the next gathers in its place. Click a dune and it grows; hold to raise a peak. The colours change with the season. Once in a while, a ting: a camel caravan, a mirage, a tornado
+• Ferrofluid clock: the time written in black magnetic fluid in a backlit glass chamber, like a ferrofluid speaker lamp; at night the room goes dark and the fluid glows in the season's colour. Rain falls as drops of it that the digits catch, snow settles on the digits as beads, and your pointer works as a magnet: press and hold to pull the fluid up
+• Clockwork: the inside of a great watch, seen up close. Brass, steel and copper wheels really mesh and keep the time round an enamel dial, and wind-up animals live among them: a beetle, a hummingbird, an octopus, an owl. Click one and it opens to show its works; click a wheel and its whole train spins; hold to wind the spring and let go
+• Knitted world: hills, trees, seas and animals knitted stitch by stitch, in a new land each season. Sheep, an alpaca, a peacock, penguins, a whale and more stroll, graze and wave; click one and it answers. They sleep at night, wear scarves in the cold and put up umbrellas in the rain
+• Dot city: a city printed in dots rolls past while a little red car drives through, shedding dots as it goes, further along the road as the day goes on. The sun, moon, clouds, rain and snow are dots too; at night the windows light up. Click the road and the car hops; click the sky for fireworks
+• Tiny city: a model town seen from above, all white by day and all black by night, with bright colour kept for pools, ponds, parks and courts. The time is written as swimming pools in the central square, with people swimming in them. Cars, buses, a train and boats go about, streets shine in the rain and snow settles on the roofs. Click a building to pour colour over it, or click the cars, people and pools. Once in a while, a ting: a giant rubber duck, a dinosaur, something rare
+• Silhouettes: animals in silhouette under a big sun or a cratered moon, in a land that changes with the season: a savanna, a monsoon jungle, an autumn forest, snowy peaks, a valley in blossom. Lions, elephants, stags, wolves, tigers and more come and go. They graze, stroll, rest and mind the weather: huddling in the rain, starting at thunder, shaking off the snow. Click one and it answers: a lion roars, an elephant trumpets, a wolf howls. Once in a while, a ting: a white stag, the northern lights, something rare
+• Shadow wall: sunlight through a window falls on a plaster wall, a branch's shadow swaying in it and the season's things on the sill. The light follows the sun from dawn to dusk, rain beads on the glass, and a cat, a bicycle or a kite may go by in shadow. Click for a gust
+• Glass garden: flowers, fruit, vegetables and birds in blown glass, new each season. They swell glowing into shape as the tab opens. Click a fruit or a vegetable and it does something of its own: the orange peels, the pomegranate scatters its seeds, the corn pops
+• Ocean of light: a sea at the blue hour painted in light, as in a long exposure. A humpback swims, breathes and leaps, in company that changes with the season: dolphins, orcas, narwhals, a manta, jellyfish. A ring of light frames the clock, the sun by day and the moon in its real phase by night, and a paper boat glows on the water. Click a whale and it sings and leaps
+• Poly forest: a forest cut into polygons, every facet lit by where the sun is, and a different land each season: a lake with a canoe in summer, a cabin by a stream in autumn, a frozen pond in the snow, a jungle in the monsoon. Deer, rabbits, a fox, a bear and her cub, elephants and an owl go about their lives. Click one and it answers
+• 90s village: an Indian village in the nineties, seen from a rooftop: charpais on the terrace, one television for the whole lane, a tea stall, a handpump, cricket and hopscotch, bicycles and bullock carts, fields and the highway beyond. At night supper cooks on the fire and families sleep under the stars. Click anyone or anything and it answers, and once in a while the power goes
+• Cozy room: a walnut desk by a big window onto your real weather, in lamplight, with a record playing, a steaming mug and a furry ginger cat that sleeps, washes and watches the window. Rain runs down the glass, and something for the season stands on the sill. Stroke the cat, switch the lamp and the fairy lights, stop the record. Once in a while, a ting: an owl at the window, a toy train, northern lights
+• Night sky: the real sky over you, now, above a mountain lake that mirrors it: two thousand stars, the constellations, the Milky Way, the moon and the planets where they really are, and meteors on shower nights. Click a star and the telescope turns to it and tells you what it is and how far. Hold the sky and time runs. By day, the pointer shows the stars that are there all the same
+
+Also:
+• Search or wander: words go to your browser's default search engine, addresses open directly. Press / to start typing
+• Shortcuts along the bottom with clean line icons: add your own, pick an icon or let it pick one, edit or remove any
+• Surprise me: a different scene in every new tab
+• Hover over the weather for sunrise, sunset, the moon, the next five hours and the day's micro-season (or, in India's calendar, the star the sun is passing)
+• Each scene sets its clock in a face that suits it
+• Clear view: just the painting
+• Optional ambient sound, made on your device, different in every scene: surf and gulls, a brook and a bamboo knocker, birdsong, a temple bell, a waterfall, city traffic, a music box, doves and a lion far off, a woodpecker, whales that sing when you click them, a neighbour's radio and a train far off in the night, a ticking clock, the wheels of a great watch, wind chimes, a record's crackle, the koel, peacocks and monsoon frogs, rain, wind and thunder (off by default)
+• °C or °F, 12- or 24-hour clock
+• Motion that pauses in background tabs and respects your reduce-motion setting. Choose Full, Gentle (just as sharp, and the scene rests when you leave it alone) or Still
+• In Chrome and Edge, Gentle switches on by itself while a laptop runs on battery; you can turn that off
+• Works offline; new tabs open in a fraction of a second
+
+Private by design: no account, no analytics, no tracking. Searches go to your browser's own search engine, never to us. If you choose a location, only its coordinates, rounded to about a kilometre, are sent to the free Open-Meteo weather service; your current location is named on the device. Weather data by Open-Meteo.com (CC BY 4.0); place names from GeoNames (CC BY 4.0); icons by Lucide (ISC); star data from d3-celestial (BSD) and the HYG database (CC BY-SA 4.0); clock fonts under the SIL Open Font License.
+
+CATEGORY: Art & Design (under Lifestyle)
+LANGUAGE: English
+STORE ICON: store-icon-128.png
+SCREENSHOTS: the five numbered pictures, in order
+SMALL PROMO TILE: promo-small-440x280.png
+MARQUEE PROMO TILE: promo-marquee-1400x560.png
+HOMEPAGE URL: https://justanothertab.com
+SUPPORT URL: https://justanothertab.com/privacy (has the support address), or leave empty
+MATURE CONTENT: No
+
+== PRIVACY ==
+
+SINGLE PURPOSE
+Replaces the new tab page with a calm scene that reflects the user's local time of day, weather and season, with a clock, a search box and shortcuts.
+
+WHY "storage"
+Saves the user's settings (scene, units, clock, chosen location, shortcuts, sound) and the last weather reading, so new tabs open instantly and work offline.
+
+WHY "search"
+The new tab's search box hands what the user types to the browser's default search engine with chrome.search.query, as the Web Store's policy for new tab pages requires. The extension does not change or read search settings.
+
+REMOTE CODE: No, I am not using remote code
+DATA USAGE: tick Location, and nothing else
+CERTIFY: the three statements (not sold; not used for unrelated purposes; not used for lending)
+PRIVACY POLICY URL: https://justanothertab.com/privacy
+
+== DISTRIBUTION ==
+Free, Public, all regions

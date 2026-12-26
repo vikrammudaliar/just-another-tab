@@ -1,0 +1,11 @@
+{
+  "name": "just-another-tab",
+  "private": true,
+  "type": "module",
+  "description": "A calm new-tab page with painted and living scenes that follow your local light, weather and season.",
+  "scripts": {
+    "test": "node --test test/*.test.js src/themes/*/*.test.js",
+    "shots": "node tools/shoot.js",
+    "zip": "node tools/zip.js"
+  }
+}

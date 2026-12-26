@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>New Tab</title>
+<script>
+  window.chrome = { search: { query: q => parent.postMessage({ tab: 'search', text: q.text }, location.origin) } };
+  try { if (!localStorage.getItem('just-another-tab:settings')) localStorage.setItem('just-another-tab:settings', JSON.stringify({ theme: 'wash', batterySaver: false })); } catch (e) {}
+</script>
+  <link rel="icon" href="icons/icon-32.png" />
+  <link rel="stylesheet" href="styles/newtab.css" />
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <div id="stage" aria-hidden="true"></div>
+  <canvas id="weather" aria-hidden="true"></canvas>
+  <div id="light" aria-hidden="true"></div>
+  <div id="paper" aria-hidden="true"></div>
+  <div id="vignette" aria-hidden="true"></div>
+  <div id="floor" aria-hidden="true"></div>
+  <div id="app" class="app"></div>
+  <div id="details" class="details" role="tooltip" hidden></div>
+  <div id="settings-root"></div>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scenes kit demo</title>
+<style>
+  /* A working example of scenes.js: any live scene, full window, with the controls a site would wire to its own UI. */
+  :root { color-scheme: dark; --panel: rgba(18, 22, 30, .72); --ink: #f2f4f8; --muted: #a9b2c2; --line: rgba(255, 255, 255, .16); --accent: #c93a30; }
+  html, body { margin: 0; height: 100%; background: #101318; color: var(--ink); font: 14px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  .stage { position: fixed; inset: 0; }
+  .poster { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .clock { position: fixed; left: 50%; top: 38%; transform: translate(-50%, -50%); font-size: min(9.4vw, 20.5vh); font-weight: 300; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; pointer-events: none; text-shadow: 0 2px 24px rgba(0, 0, 0, .25); }
+  .panel { position: fixed; left: 16px; bottom: 16px; max-width: min(360px, calc(100vw - 32px)); display: grid; gap: 10px; padding: 14px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(18px); }
+  .panel h1 { margin: 0; font-size: 15px; font-weight: 600; }
+  .panel p { margin: 0; color: var(--muted); }
+  .row { display: grid; grid-template-columns: 80px 1fr; gap: 8px; align-items: center; }
+  select, input[type=range] { width: 100%; }
+  select { background: rgba(255, 255, 255, .08); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font: inherit; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { font: inherit; color: var(--ink); background: rgba(255, 255, 255, .1); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  button.primary { background: var(--accent); border-color: transparent; color: #fff; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  @font-face { font-family: 'Clock Mincho'; font-weight: 500; src: url(app/fonts/clock-shippori-mincho-500.woff2) format('woff2'); }
+  @font-face { font-family: 'Clock Doto'; font-weight: 800; src: url(app/fonts/clock-doto-800.woff2) format('woff2'); }
+  @font-face { font-family: 'Clock Cormorant'; font-weight: 500; src: url(app/fonts/clock-cormorant-garamond-500.woff2) format('woff2'); }
+  @font-face { font-family: 'Clock Fraunces'; font-weight: 400; src: url(app/fonts/clock-fraunces-400.woff2) format('woff2'); }
+  @font-face { font-family: 'Clock Fredoka'; font-weight: 500; src: url(app/fonts/clock-fredoka-500.woff2) format('woff2'); }
+  @font-face { font-family: 'Clock Baloo'; font-weight: 700; src: url(app/fonts/clock-baloo-2-700.woff2) format('woff2'); }
+  @font-face { font-family: 'Clock Chakra Petch'; font-weight: 500; src: url(app/fonts/clock-chakra-petch-500.woff2) format('woff2'); }
+  @font-face { font-family: 'Clock Amatic'; font-weight: 700; src: url(app/fonts/clock-amatic-sc-700.woff2) format('woff2'); }
+  @font-face { font-family: 'Clock Jost'; font-weight: 300; src: url(app/fonts/clock-jost-300.woff2) format('woff2'); }
+  @font-face { font-family: 'Clock Jost'; font-weight: 200; src: url(app/fonts/clock-jost-200.woff2) format('woff2'); }
+</style>
+</head>
+<body>
+<div class="stage" id="stage" role="img" aria-label=""></div>
+<img class="poster" id="poster" alt="" hidden>
+<div class="clock" id="clock" aria-hidden="true"></div>
+<form class="panel" data-calm aria-label="Scene controls">
+  <h1 id="title">Scenes</h1>
+  <p id="line"></p>
+  <div class="row"><label for="scene">Scene</label><select id="scene"></select></div>
+  <div class="row"><label for="hour">Hour</label><select id="hour"></select></div>
+  <div class="row"><label for="u">Light</label><input id="u" type="range" min="0" max="1" step="0.01"></div>
+  <div class="row"><label for="wx">Weather</label><select id="wx"></select></div>
+  <div class="row"><label for="season">Season</label><select id="season"></select></div>
+  <div class="buttons">
+    <button type="button" id="now">My sky now</button>
+    <button type="button" id="thunder">Thunder</button>
+    <button type="button" id="sound" class="primary" aria-pressed="false">Sound on</button>
+  </div>
+  <p id="readout"></p>
+</form>
+<script type="module">
+import { SCENES, HOURS, WEATHERS, SEASONS, SEASON_NAMES, skyAt, mountScene, Ambience } from './scenes.js';
+
+const $ = id => document.getElementById(id);
+const stage = $('stage'), poster = $('poster'), clock = $('clock');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ambience = new Ambience();
+let scene = null, sky = { ...skyAt(), wx: 'clear' }, soundOn = false, token = 0;
+
+const fill = (sel, items) => { sel.innerHTML = items.map(([v, t]) => `<option value="${v}">${t}</option>`).join(''); };
+fill($('scene'), SCENES.map(s => [s.id, `${s.name}${s.live ? '' : ' (painted: poster)'}`]));
+fill($('hour'), HOURS.map(h => [h, h[0].toUpperCase() + h.slice(1)]));
+fill($('wx'), WEATHERS.map(w => [w, w[0].toUpperCase() + w.slice(1)]));
+fill($('season'), [...SEASONS.temperate, ...SEASONS.indian].map(s => [s, SEASON_NAMES[s]]));
+const params = new URLSearchParams(location.search);
+$('scene').value = params.get('scene') || 'koi';
+
+function sync() {
+  $('hour').value = sky.time; $('u').value = sky.u; $('wx').value = sky.wx; $('season').value = sky.season;
+  $('readout').textContent = `${sky.time}, ${Math.round(sky.u * 100)}% through · ${sky.wx} · ${SEASON_NAMES[sky.season]} · moon ${Math.round(sky.moon.lit * 100)}% lit`;
+}
+function tick() {
+  const s = SCENES.find(x => x.id === $('scene').value), now = new Date(), text = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  clock.textContent = text; scene?.setTime(text);
+  clock.style.fontFamily = s.clock?.font ? `'${s.clock.font}', system-ui` : 'system-ui';
+  clock.style.fontWeight = s.clock?.weight || 300;
+  clock.style.color = s.tone(sky.time) === 'light' ? '#fff' : '#18202c';
+  clock.hidden = s.id === 'ferroclock' || s.id === 'sand';   // these two write the time themselves
+}
+function sound() { ambience.set(soundOn, 0.6); const s = SCENES.find(x => x.id === $('scene').value); ambience.update({ time: sky.time, wx: sky.wx, season: sky.season, heavy: false, sounds: s.sounds }); }
+
+async function show() {
+  const id = $('scene').value, s = SCENES.find(x => x.id === id), mine = ++token;
+  scene?.destroy(); scene = null;
+  $('title').textContent = s.name; $('line').textContent = s.line;
+  stage.setAttribute('aria-label', `${s.name}: ${s.line}`);
+  poster.src = `assets/posters/${id}-${sky.time}.jpg`; poster.alt = `${s.name} at ${sky.time}`;
+  const live = await mountScene(stage, id, sky, { onCue: (name, x) => ambience.cue(name, x), clockRect: () => (clock.hidden ? null : clock.getBoundingClientRect()) });
+  if (mine !== token) { live?.destroy(); return; }
+  scene = live; poster.hidden = !!scene;
+  if (scene) { document.body.style.background = scene.background; reduced ? scene.still() : scene.start(); }
+  tick(); sound();
+}
+function change(next) { sky = { ...sky, ...next }; sync(); if (scene) scene.set(next); else show(); tick(); sound(); }
+
+$('scene').onchange = () => { history.replaceState(null, '', `?scene=${$('scene').value}`); show(); };
+$('hour').onchange = e => change({ time: e.target.value });
+$('u').oninput = e => change({ u: +e.target.value });
+$('wx').onchange = e => change({ wx: e.target.value });
+$('season').onchange = e => change({ season: e.target.value });
+$('now').onclick = () => { sky = { ...skyAt(), wx: sky.wx }; sync(); scene ? scene.set(sky) : show(); tick(); sound(); };
+$('thunder').onclick = () => { scene?.thunder(); ambience.thunder(); };
+$('sound').onclick = e => { soundOn = !soundOn; e.target.setAttribute('aria-pressed', soundOn); e.target.textContent = soundOn ? 'Sound off' : 'Sound on'; sound(); };
+setInterval(tick, 10000);
+sync(); show();
+</script>
+</body>
+</html>

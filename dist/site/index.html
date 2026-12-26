@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Just Another Tab · A new tab that follows the sky outside</title>
+<meta name="description" content="A calm new tab that follows the sky outside: nineteen painted and living scenes that keep your sunrise, sunset, weather and season. Free for Chrome, Edge, Brave, Arc and Firefox.">
+<meta name="theme-color" content="#070b16">
+<meta property="og:title" content="Just Another Tab">
+<meta property="og:description" content="Just another tab, except it follows the sky outside.">
+<meta property="og:image" content="img/posters/silhouette-dusk.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="kit/app/icons/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fraunces-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Just Another Tab","applicationCategory":"BrowserApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS","description":"A calm new tab that follows the sky outside.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body class="intro">
+<noscript><style>body.intro .chrome, body.intro .blank, body.intro .subs { display: none; } body.intro .hero-frame { transform: none; } body.intro .view { border-radius: 0; } body.intro .hero .stage { clip-path: none; } body.intro .bar, body.intro .hero-copy, body.intro .hours, body.intro .hero-ui, body.intro .scroll-cue { opacity: 1 !important; transform: none !important; }</style></noscript>
+<a class="skip" href="#get">Skip to install</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor gone" aria-hidden="true"><span class="cursor-ring"></span><span class="cursor-tag"></span></div>
+
+<header class="bar" data-calm>
+  <a class="wordmark" href="#top" aria-label="Just Another Tab, back to the top">
+    <svg viewBox="0 0 70 28" aria-hidden="true"><path d="M2 25 L17 9 L25 16 L36 3 L62 25"/><circle cx="64" cy="5" r="3.2"/></svg>
+    <span>just another tab</span>
+  </a>
+  <div class="bar-end">
+    <button class="icon-btn" id="sound-btn" type="button" aria-pressed="false" aria-label="Turn the sound on">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="mute" d="m16 9 5 6m0-6-5 6"/></svg>
+    </button>
+    <a class="cta cta-small" data-cta="sticky" href="#get">Add to Chrome</a>
+  </div>
+</header>
+
+<!-- the page is one day long: these are its hours -->
+<nav class="ruler" aria-label="The day, section by section" data-calm>
+  <a href="#top"><i></i><span>Now · Your sky</span></a>
+  <a href="#scenes"><i></i><span>07:00 · Nineteen scenes</span></a>
+  <a href="#faces"><i></i><span>14:00 · The clock</span></a>
+  <a href="#day"><i></i><span>A whole day</span></a>
+  <a href="#sky"><i></i><span>22:00 · The stars</span></a>
+  <a href="#sound"><i></i><span>23:30 · Rain</span></a>
+  <a href="#tab"><i></i><span>01:00 · Still up</span></a>
+  <a href="#privacy"><i></i><span>03:00 · Quiet hours</span></a>
+  <a href="#get"><i></i><span>05:40 · Dawn</span></a>
+</nav>
+
+<main>
+  <!-- Now: a plain new tab, pushed into until it's the visitor's own sky -->
+  <section class="hero" id="top" aria-label="Just another tab">
+    <div class="chrome" aria-hidden="true">
+      <div class="chrome-tabs">
+        <span class="lights"><i></i><i></i><i></i></span>
+        <span class="ctab"><svg viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="2.5"/></svg>New Tab<b>×</b></span>
+        <span class="cplus">+</span>
+      </div>
+      <div class="chrome-bar">
+        <svg viewBox="0 0 60 16"><path d="M9 3 4 8l5 5M23 3l5 5-5 5"/><path d="M49 4.5a4.8 4.8 0 1 0 1.6 3.5M51 2v4h-4"/></svg>
+        <span class="omni">Search or type a URL</span>
+      </div>
+    </div>
+    <div class="hero-frame">
+      <div class="view">
+        <div class="stage" data-slot="hero">
+          <img class="poster" id="hero-poster" alt="" fetchpriority="high" decoding="async">
+          <script>(function () { var d = new Date(), h = d.getHours() + d.getMinutes() / 60, t = h >= 5.2 && h < 7 ? 'dawn' : h >= 7 && h < 17.4 ? 'day' : h >= 17.4 && h < 19.4 ? 'dusk' : 'night', m = { dawn: 'lowpoly', day: 'koi', dusk: 'silhouette', night: 'sky' }; document.documentElement.dataset.hour = t; document.getElementById('hero-poster').src = 'img/posters/' + m[t] + '-' + t + '.jpg'; setTimeout(function () { if (!window.__jat) document.body.classList.remove('intro'); }, 7000); })();</script>
+          <div class="live"></div>
+        </div>
+        <div class="blank" aria-hidden="true">
+          <div class="blank-search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><span class="blank-ph" id="blank-ph">Search or type a URL</span></div>
+          <div class="blank-tiles"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+    <p class="subs" aria-hidden="true"><span id="sub-a">You open a new tab.</span><span id="sub-b">It opens onto your sky.</span></p>
+
+    <div class="hero-ui">
+      <div class="clock" id="hero-clock" aria-hidden="true">--:--</div>
+      <div class="date" id="hero-date" aria-hidden="true"></div>
+      <!-- "Search or wander": type a city and the hero shows the sky over it, now -->
+      <form class="pill wander" id="wander" role="search" data-calm autocomplete="off" aria-label="Wander to the sky over a city">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>
+        <label class="sr-only" for="wander-q">Wander to the sky over any city</label>
+        <input id="wander-q" type="text" placeholder="Search or wander" role="combobox" aria-expanded="false" aria-controls="wander-list" aria-autocomplete="list" aria-describedby="wander-hint" spellcheck="false" autocapitalize="words" enterkeyhint="go">
+        <button type="button" class="home" id="wander-home" hidden>Your sky</button>
+        <kbd aria-hidden="true">/</kbd>
+        <ul class="wander-list" id="wander-list" role="listbox" aria-label="Places" hidden></ul>
+      </form>
+      <p class="wander-hint" id="wander-hint">Type any city to see its sky, right now.</p>
+    </div>
+    <div class="hours" data-calm role="radiogroup" aria-label="Show another hour">
+      <button type="button" role="radio" data-hour="dawn">Dawn</button>
+      <button type="button" role="radio" data-hour="day">Day</button>
+      <button type="button" role="radio" data-hour="dusk">Dusk</button>
+      <button type="button" role="radio" data-hour="night">Night</button>
+    </div>
+    <!-- each scene's own trick: hold for rain, drag the sun, turn the sky... -->
+    <button class="trick" id="trick" type="button" data-calm hidden><span class="trick-icon" aria-hidden="true"></span><span id="trick-label"></span></button>
+    <div class="hero-copy" data-calm>
+      <div class="hero-act">
+        <p class="eyebrow" id="hero-where">Your sky, now</p>
+        <p class="sub">Every new tab opens on a living scene that keeps your sunrise and sunset, your weather and your season.</p>
+        <div class="ctas"><a class="cta magnetic" data-cta="hero" href="#get">Add to Chrome, it's free</a></div>
+        <p class="fine">Free · No account · Under 7 MB · Works offline</p>
+      </div>
+      <h1><span class="giant" id="giant">Just another tab.</span> <em class="tagline">Except it follows the sky outside.</em></h1>
+    </div>
+    <a class="scroll-cue" href="#scenes" data-calm aria-label="Scroll to the scenes"><span>Scroll</span><i></i></a>
+  </section>
+
+  <!-- 07:00: the tab strip, in daylight -->
+  <section class="scenes" id="scenes" data-ground="light" aria-labelledby="scenes-title">
+    <div class="sunrise" aria-hidden="true"><div class="marquee"><div class="mq"><span>Just another tab</span><i></i><em>except it follows the sky outside</em><i></i></div></div></div>
+    <header class="head">
+      <p class="bigtime" aria-hidden="true">07:00</p>
+      <p class="kicker"><time>07:00</time><span>Morning</span></p>
+      <h2 id="scenes-title" data-split>Nineteen scenes. <em>Sixteen of them alive.</em></h2>
+      <p class="lede">Feed the koi. Greet a woolly sheep. Light the lamp. Name a star. Every scene keeps your hour, your weather and your season.</p>
+    </header>
+    <p class="tabs-hint"><span class="tabs-hint-arrow" aria-hidden="true"></span><b>Every tab is a scene.</b> Click one, or let them play.</p>
+    <div class="window gallery-window">
+      <div class="tabstrip" role="tablist" aria-label="Scenes" id="tabs"></div>
+      <div class="address">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="nav-btns" data-calm>
+          <button type="button" class="nav-btn" id="scene-back" aria-label="Previous scene"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+          <button type="button" class="nav-btn" id="scene-fwd" aria-label="Next scene"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+        </span>
+        <span class="url" id="gallery-url">New Tab</span>
+      </div>
+      <div class="viewport stage" data-slot="gallery" role="tabpanel" id="gallery-panel">
+        <img class="poster" id="gallery-poster" alt="" decoding="async">
+        <img class="poster next" id="gallery-next" alt="" decoding="async" hidden>
+        <div class="live"></div>
+        <div class="mini" aria-hidden="true"><div class="clock" id="gallery-clock">--:--</div><div class="pill"><span>Search or wander</span></div></div>
+        <button type="button" class="side-btn prev" id="scene-prev" data-calm aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+        <button type="button" class="side-btn next" id="scene-next" data-calm aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="caption" aria-live="polite">
+      <p class="cap-index" id="cap-index"><b>04</b>/ 18</p>
+      <div class="cap-name"><h3 id="cap-name">Koi pond</h3><span class="tag" id="cap-tag">Live</span></div>
+      <div class="cap-text">
+        <p class="cap-line" id="cap-line"></p>
+        <p class="cap-try"><span>Try</span> <span id="cap-try"></span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14:00: the clock dresses for the scene -->
+  <section class="faces" id="faces" aria-labelledby="faces-title">
+    <div class="faces-pin" data-open>
+      <div class="faces-bg" id="faces-bg" aria-hidden="true"></div>
+      <p class="kicker light"><time>14:00</time><span>Afternoon</span></p>
+      <h2 class="faces-title" id="faces-title" data-split>The clock dresses for the scene.</h2>
+      <!-- one face melts into the next: two layers, blurred against each other, then sharpened back by the filter -->
+      <svg class="morph-defs" aria-hidden="true" focusable="false"><defs><filter id="morph"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140"/></filter></defs></svg>
+      <div class="faces-clock" id="faces-clock" aria-hidden="true"><span class="fc" id="fc-a">--:--</span><span class="fc" id="fc-b"></span></div>
+      <p class="faces-label" aria-live="polite"><span id="faces-face">Mincho</span><span id="faces-scenes">Ink lake, Koi pond</span></p>
+      <div class="faces-dots" id="faces-dots" role="group" aria-label="Clock faces"></div>
+    </div>
+  </section>
+
+  <!-- the whole day at once: scrolling moves the clock -->
+  <section class="day" id="day" aria-label="A whole day, scrolled">
+    <div class="day-pin">
+      <canvas class="day-frames" aria-hidden="true"></canvas>
+      <div class="stage day-stage" data-slot="day"><div class="live"></div></div>
+      <p class="kicker light day-kicker"><span>Scroll, and a whole day goes by</span></p>
+      <div class="day-time" aria-hidden="true"><span id="day-time">05:10</span><small id="day-phase">dawn</small></div>
+      <div class="day-captions">
+        <p data-phase="dawn"><em>Dawn comes when it comes to you.</em> The light is worked out on your device from your own sunrise.</p>
+        <p data-phase="day"><em>The sun crosses the sky,</em> and keeps out from behind the clock.</p>
+        <p data-phase="dusk"><em>A golden hour, then a blue one.</em> Sunset is yours, not the server's.</p>
+        <p data-phase="night"><em>Tonight's moon, in tonight's phase.</em> The lighthouse keeps its watch.</p>
+      </div>
+      <div class="day-controls" data-calm>
+        <p class="ctl-title">It rains when it rains. <span>And the year turns.</span></p>
+        <div class="chips" role="radiogroup" aria-label="Weather" id="wx-chips"></div>
+        <div class="chips" role="radiogroup" aria-label="Season" id="season-chips"></div>
+      </div>
+      <div class="day-progress" aria-hidden="true"><i id="day-bar"></i><span style="left:0">Dawn</span><span style="left:25.8%">Day</span><span style="left:51.6%">Dusk</span><span style="left:77.4%">Night</span></div>
+    </div>
+  </section>
+
+  <!-- 22:00: the real stars over the visitor -->
+  <section class="sky" id="sky" data-open aria-labelledby="sky-title">
+    <p class="bigtime" aria-hidden="true">22:00</p>
+    <div class="stage" data-slot="sky">
+      <img class="poster" src="img/posters/sky-night.jpg" alt="" loading="lazy" decoding="async">
+      <div class="live"></div>
+    </div>
+    <div class="over sky-copy" data-calm>
+      <p class="kicker light"><time>22:00</time><span>Night</span></p>
+      <h2 id="sky-title" data-split>The real sky over you, now.</h2>
+      <p class="eyebrow" id="sky-when">Over you, now</p>
+      <p>Two thousand stars, the moon where it is, the planets where their orbits put them. <strong>Click a star</strong> to have it named; click the dark for a meteor.</p>
+    </div>
+  </section>
+
+  <!-- 23:30: rain on the glass -->
+  <section class="sound" id="sound" data-open aria-labelledby="sound-title">
+    <p class="bigtime" aria-hidden="true">23:30</p>
+    <div class="stage" data-slot="sound">
+      <img class="poster" src="img/posters/cozy-night.jpg" alt="" loading="lazy" decoding="async">
+      <div class="live"></div>
+    </div>
+    <div class="over sound-copy" data-calm>
+      <p class="kicker light"><time>23:30</time><span>Rain</span></p>
+      <h2 id="sound-title" data-split>Turn it up, <em>a little.</em></h2>
+      <p>Rain on the glass, a temple bell, surf and gulls, the koel in spring. Made on your device, never recorded, off until you want it.</p>
+      <button class="big-toggle" id="sound-big" type="button" aria-pressed="false"><span class="ring" aria-hidden="true"></span><span class="lbl">Sound on</span></button>
+    </div>
+  </section>
+
+  <!-- 01:00: still a very good new tab -->
+  <section class="real" id="tab" aria-labelledby="real-title">
+    <p class="bigtime" aria-hidden="true">01:00</p>
+    <div class="real-copy">
+      <p class="kicker light"><time>01:00</time><span>Still up</span></p>
+      <h2 id="real-title" data-split>Still a very good <em>new tab.</em></h2>
+      <ul>
+        <li><b>Search with your own search engine.</b> Press <kbd>/</kbd> from anywhere and type.</li>
+        <li><b>Shortcuts with clean icons.</b> Add your own; well-known sites pick theirs.</li>
+        <li><b>Clear view.</b> Just the painting.</li>
+        <li><b>Surprise me.</b> A different scene every time you open a tab.</li>
+        <li><b>The day at a glance.</b> Sunrise, sunset and the next five hours on hover.</li>
+      </ul>
+      <p class="fine">This is the real thing, running in this page. Go ahead and use it.</p>
+    </div>
+    <div class="window real-window">
+      <div class="address"><span class="dots"><i></i><i></i><i></i></span><span class="url">New Tab</span></div>
+      <div class="viewport"><iframe id="real-frame" title="The Just Another Tab new tab page" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+      <div class="toast" id="real-toast" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 03:00: the quiet hours. Scrolling plays it one beat at a time in the dark: three words, two promises, what this
+       page knows about you (and that it stays here), and the last line as the first light comes up -->
+  <section class="quiet" id="privacy" aria-labelledby="quiet-title">
+    <div class="quiet-pin">
+      <div class="ember" aria-hidden="true"></div>
+      <p class="bigtime" aria-hidden="true">03:00</p>
+      <p class="kicker light"><time>03:00</time><span>The quiet hours</span></p>
+      <h2 class="sr-only" id="quiet-title">Privacy</h2>
+      <div class="q-stage">
+        <p class="q-big">No account.</p>
+        <p class="q-big">No analytics.</p>
+        <p class="q-big hot">No tracking.</p>
+        <p class="q-mid">Your searches go to your own search engine, through&nbsp;your&nbsp;browser.</p>
+        <p class="q-mid">If you set a location, only the weather service hears of it, rounded to a&nbsp;kilometre.</p>
+        <div class="q-ledger">
+          <p class="q-small">What this page knows about you, right now</p>
+          <dl class="ledger" id="ledger"></dl>
+          <p class="q-stays">It stays on this page. None of it is sent anywhere.</p>
+        </div>
+        <div class="q-end">
+          <p class="q-final">This website doesn't track you either.</p>
+          <a class="q-link" href="privacy.html">Read the privacy policy</a>
+        </div>
+      </div>
+      <div class="q-beats" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- 05:40: dawn again -->
+  <section class="final" id="get" data-open aria-labelledby="get-title">
+    <p class="bigtime" aria-hidden="true">05:40</p>
+    <div class="stage" data-slot="final">
+      <img class="poster" src="img/posters/lowpoly-dawn.jpg" alt="" loading="lazy" decoding="async">
+      <div class="live"></div>
+    </div>
+    <div class="over final-copy" data-calm>
+      <p class="kicker light"><time>05:40</time><span>Dawn, again</span></p>
+      <h2 id="get-title" data-split>Open a new tab.</h2>
+      <p class="sub">Free. No account. Under 7 MB. Works offline.</p>
+      <a class="cta cta-big magnetic" data-cta="final" href="#get">Add to Chrome, it's free</a>
+      <p class="fine" id="final-note">Also for Edge, Brave, Arc and Firefox. Not on Safari or phones yet.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" data-ground="light" data-calm>
+  <div class="foot-row">
+    <p class="foot-line">A new tab that follows the sky outside.</p>
+    <nav aria-label="Footer">
+      <a href="#scenes">Scenes</a>
+      <a href="#get">Install</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+  <p class="foot-mark" aria-hidden="true"><svg viewBox="0 0 70 28"><path d="M2 25 L17 9 L25 16 L36 3 L62 25"/><circle cx="64" cy="5" r="3.2"/></svg><span id="foot-mark">just another tab</span></p>
+  <p class="credits">Weather by Open-Meteo.com (CC BY 4.0) · Place names from GeoNames (CC BY 4.0) · Icons by Lucide (ISC) · Star data from d3-celestial by Olaf Frohn (BSD) and the HYG database (CC BY-SA 4.0) · Motion by GSAP · Transitions with three.js (MIT) · Fonts under the SIL Open Font License</p>
+  <p class="fine">No cookies here. © <span id="year">2026</span> Just Another Tab</p>
+</footer>
+
+<div class="sheet" id="after" role="dialog" aria-labelledby="after-title" hidden data-calm>
+  <p id="after-title"><b>Then open a new tab.</b></p>
+  <p id="after-note">Your first one will look like your sky.</p>
+  <button type="button" class="ghost" id="after-close">Got it</button>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
