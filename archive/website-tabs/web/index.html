@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Just Another Tab</title>
+<meta name="claude:search" content="A product website for a browser extension that turns every new tab into a living scene. The page is a browser with the real new tab running at full window size; a plus button opens another world. Below: one scene sliced by hour, season and weather, films of rare visitors, and an install button. Landing page, interactive demo.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Every new tab opens on a living place: a knitted alpaca, a pond of koi, a whale made of light. Free for Chrome, Edge, Brave, Arc and Firefox.">
+<meta name="theme-color" content="#17151c">
+<meta property="og:title" content="Just another alpaca.">
+<meta property="og:description" content="Every new tab opens on a living place. Go on, open another one.">
+<meta property="og:image" content="img/scenes/plush.webp">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="kit/app/icons/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/scenes/plush-b.webp" as="image">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Just Another Tab","applicationCategory":"BrowserApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS","description":"A new tab that opens on a living scene, in step with your own sky.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<a class="skip" href="#keep">Skip to install</a>
+<div class="frame" aria-hidden="true"></div>
+<div class="bar">
+  <button class="another" id="another" type="button" aria-label="Open another tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Open another</span></button>
+  <p id="nudge" aria-live="polite"></p>
+  <a class="what" href="#sky">What is this?</a>
+  <a class="add" data-cta="strip" href="#keep">Add to Chrome</a>
+</div>
+
+<main id="main">
+
+  <!-- 1. the extension, as big as the window -->
+  <section class="tab open" id="open" data-ear="Just another alpaca">
+    <h1 class="sr">Just Another Tab: every new tab could be this</h1>
+    <div class="pane" id="pane"><div class="cover" id="cover"><img src="img/scenes/plush-b.webp" alt="The scene Knitted world: a knitted alpaca, a sheep and an eagle among woollen hills" width="1440" height="848" fetchpriority="high"><p class="say" aria-hidden="true"><span>Every new tab</span><span>could be this.</span></p></div></div>
+  </section>
+
+  <!-- 2. it follows the sky -->
+  <section class="tab sky" id="sky" data-ear="Your sky">
+    <div class="top">
+      <h2>Every new tab is a small world under your own&nbsp;sky.</h2>
+      <div>
+        <p id="sun-note"></p>
+        <div class="pick" id="pick" role="group" aria-label="What to slice the scene by"><button type="button" data-k="day" aria-pressed="true">A day</button><button type="button" data-k="year" aria-pressed="false">A year</button><button type="button" data-k="weather" aria-pressed="false">Any weather</button></div>
+      </div>
+    </div>
+    <div class="slices" id="slices"><canvas id="cut" aria-hidden="true"></canvas><b></b></div>
+  </section>
+
+  <!-- 3. the rare ones -->
+  <section class="tab luck" id="luck" data-ear="Lucky ones">
+    <div class="top">
+      <h2>One in twelve is a lucky&nbsp;one.</h2>
+      <div><p>In seven of the scenes, about one new tab in twelve has something rare passing through. It doesn't&nbsp;wait.</p><button class="btn" id="next" type="button">Show me another</button></div>
+    </div>
+    <div class="film"><video id="rare" muted playsinline preload="none"></video><b id="rare-name"></b></div>
+  </section>
+
+  <!-- 4. the button -->
+  <section class="tab keep" id="keep" data-ear="Your next one">
+    <h2>You were going to open a new tab&nbsp;anyway.</h2>
+    <a class="big" data-cta="final" href="#keep"><span class="fit" id="big-word">+ Add to Chrome</span></a>
+    <ul class="facts">
+      <li><b>Free.</b> No account, no ads.</li>
+      <li><b>Private.</b> It can't see the pages you visit.</li>
+      <li><b>Light.</b> Under 3 MB, and it works offline.</li>
+      <li><b>Eighteen scenes,</b> for Chrome, Edge, Brave, Arc and Firefox on a computer.</li>
+    </ul>
+    <footer><p><a href="privacy.html">Privacy</a> © <span id="yr">2026</span> Just Another Tab</p><p>Weather by Open-Meteo.com and place names from GeoNames (both CC BY 4.0). Icons by Lucide. Star data from d3-celestial.</p></footer>
+  </section>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-labelledby="sheet-title" hidden>
+  <p id="sheet-title"></p><p id="sheet-note"></p>
+  <div><button class="btn" id="sheet-share" type="button" hidden>Send the link</button><a class="btn" id="sheet-mail" hidden>Email it to yourself</a><button class="btn" id="sheet-copy" type="button" hidden>Copy the link</button><button class="btn plain" id="sheet-close" type="button">Close</button></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

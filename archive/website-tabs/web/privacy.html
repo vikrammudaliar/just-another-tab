@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Just Another Tab privacy policy</title>
+<style>
+  :root { --paper: #f4f1ea; --ink: #232227; --soft: #5d5b62; --line: rgba(35,34,39,.14); --accent: #c2382a; }
+  @media (prefers-color-scheme: dark) { :root { --paper: #1c1f28; --ink: #ece8de; --soft: #b6b2a8; --line: rgba(236,232,222,.16); --accent: #e0644f; } }
+  html { background: var(--paper); }
+  body { margin: 0 auto; max-width: 680px; padding: 56px 20px 80px; color: var(--ink); font: 17px/1.6 Georgia, 'Iowan Old Style', serif; }
+  h1 { font-weight: 500; font-size: 34px; line-height: 1.15; margin: 0 0 8px; }
+  h2 { font: 600 13px/1.4 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); margin: 36px 0 8px; padding-top: 18px; border-top: 1px solid var(--line); }
+  p, li { margin: 0 0 12px; }
+  ul { padding-left: 22px; }
+  a { color: var(--accent); }
+  code { font: 14px ui-monospace, Menlo, monospace; background: var(--line); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  em { color: var(--soft); }
+</style>
+</head>
+<body>
+<h1>Just Another Tab privacy policy</h1>
+<p><em>Last updated: 19 October 2026</em></p>
+<p>Just Another Tab is a browser extension that replaces your new tab page with a painted scene that follows your local time, weather and season, with a search box and shortcuts. It has no account, no analytics, no advertising and no tracking. The developer receives no data from it.</p>
+<h2>What stays on your device</h2>
+<ul>
+<li><strong>Your settings:</strong> the scene you chose, °C or °F, 12- or 24-hour clock, what shows on the page, motion, sound and volume.</li>
+<li><strong>Your shortcuts:</strong> the names and addresses you added.</li>
+<li><strong>Your location, if you set one:</strong> the name of the city you picked, or the coordinates from "Use my location", with its latitude and longitude. A location found by "Use my location" is named on your device, from a list of towns and cities that ships inside the extension; nothing is sent anywhere to name it.</li>
+<li><strong>The last weather reading</strong>, so new tabs open instantly and still show something when you are offline.</li>
+<li><strong>Rendered images of the scene</strong>, cached so new tabs open quickly.</li>
+</ul>
+<p>All of this is kept in your browser's extension storage on your device. Uninstalling the extension removes it.</p>
+<h2>Searching</h2>
+<p>What you type in the search box is handed to your browser's own default search engine, through the browser's search feature, exactly as if you had typed it in the address bar. If it is a web address, the tab simply goes there. Just Another Tab does not send, keep or see your searches; the search engine you chose in your browser receives them under its own privacy policy.</p>
+<h2>What leaves your device, and where it goes</h2>
+<p>Besides searches, Just Another Tab talks to one service, <a href="https://open-meteo.com/">Open-Meteo</a>, a free weather service, and only when you use the location features:</p>
+<ul>
+<li><strong>Weather:</strong> your latitude and longitude, <strong>rounded to about one kilometre</strong>, are sent to <code>api.open-meteo.com</code> to get the current weather and the next few hours. This happens about once every 30 minutes at most while new tabs are being opened, and when you change the location.</li>
+<li><strong>City search:</strong> when you type in the settings' city search box, what you type is sent to <code>geocoding-api.open-meteo.com</code> to find matching places.</li>
+</ul>
+<p>Nothing else is sent: no browsing history, no identifiers, no settings, no shortcuts. Open-Meteo's terms and privacy policy are at <a href="https://open-meteo.com/en/terms">https://open-meteo.com/en/terms</a>.</p>
+<p>If you never set or search for a location, Just Another Tab itself makes no network requests at all. It then follows your time zone for the light and shows no weather.</p>
+<p>In Firefox, the browser asks your permission before the extension may send your location to the weather service, and you can withdraw it at any time in <em>about:addons → Just Another Tab → Permissions and data</em>.</p>
+<h2>Permissions</h2>
+<ul>
+<li><strong>storage:</strong> to keep the settings and cache described above.</li>
+<li><strong>search:</strong> to hand what you type to your browser's default search engine.</li>
+<li>Your browser's standard location prompt appears only if you click "Use my location".</li>
+</ul>
+<p>Sound is generated on your device; nothing is recorded or listened to.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be published with the extension's source and the date above will change.</p>
+<h2>Contact</h2>
+<p>Questions: [CONTACT EMAIL OR ISSUES PAGE]</p>
+</body>
+</html>

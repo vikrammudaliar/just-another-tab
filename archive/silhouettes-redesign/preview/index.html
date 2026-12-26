@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Silhouettes preview</title>
+<meta name="claude:search" content="A live full-screen preview of the Silhouettes new-tab scene: animals in silhouette in a land that changes with the season. Pick a season, a time of day and the weather, bring another animal, turn on the sound, or click an animal and it answers in its own voice.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#1d0a1e;color:#fff;font:15px/1.4 Jost,"Segoe UI",system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+form{position:fixed;left:0;right:0;bottom:0;padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;align-items:end}
+label{display:grid;gap:3px;font-size:13px}
+select,button{font:inherit;font-size:16px;min-height:44px;padding:0 14px;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:12px;cursor:pointer}
+option{color:#111}
+:focus-visible{outline:2px solid #ffd9a0;outline-offset:2px}
+</style></head><body>
+<canvas id="c" aria-label="The Silhouettes scene"></canvas>
+<form>
+<label>Season<select id="season"><option value="winter">Winter</option><option value="cool">Winter, India</option><option value="plum">Plum blossom</option><option value="sakura">Cherry blossom</option><option value="spring">Spring, India</option><option value="summer">Summer</option><option value="hot">Summer, India</option><option value="monsoon">Monsoon</option><option value="autumn" selected>Autumn</option><option value="postmonsoon">Post-monsoon</option></select></label>
+<label>Time<select id="time"><option value="dawn">Dawn</option><option value="day">Day</option><option value="dusk" selected>Dusk</option><option value="night">Night</option></select></label>
+<label>Weather<select id="wx"><option value="clear">Clear</option><option value="cloudy">Cloudy</option><option value="fog">Fog</option><option value="haze">Haze</option><option value="dust">Dust</option><option value="rain">Rain</option><option value="snow">Snow</option><option value="storm">Storm</option></select></label>
+<button type="button" id="next">Another animal</button>
+<button type="button" id="rare">Rare sighting</button>
+<button type="button" id="sound" aria-pressed="false">Turn sound on</button>
+<button type="button" id="play" hidden>Play the motion</button>
+</form>
+<script type="module">
+import { Silhouettes } from './engine.js';
+import { Ambience } from './sound.js';
+import theme from './theme.js';
+const $ = id => document.getElementById(id), scene = new Silhouettes($('c'), { group: 'stag' }), sound = new Ambience();
+scene.cue = (name, pan, level) => sound.cue(name, pan, level);
+const look = () => ({ season: $('season').value, time: $('time').value, wx: $('wx').value });
+const show = () => { const l = look(); scene.setLook({ ...l, u: 0.4, moon: { lit: 0.85, waxing: true } }); sound.update({ ...l, heavy: false, sounds: theme.soundsFor(l) }); };
+show();
+for (const id of ['season', 'time', 'wx']) $(id).addEventListener('change', show);
+$('next').addEventListener('click', () => {
+  scene.leaving = null; scene.settle(scene.pick(), true); scene.render();
+  const c = scene.resters.members[0]; if (moving) scene.act(c, c.kind === 'peacock' ? 'display' : 'call', c.kind === 'wolf' ? 4 : 2.4);
+});
+$('rare').addEventListener('click', () => { if (moving) scene.sight(null, true); });
+$('sound').addEventListener('click', () => {
+  const on = !sound.on; sound.set(on, 0.7); show();
+  $('sound').textContent = on ? 'Turn sound off' : 'Turn sound on'; $('sound').setAttribute('aria-pressed', on);
+});
+let wait; addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(() => scene.resize(), 120); });
+let moving = false;
+const play = () => { moving = true; $('play').hidden = true; $('rare').disabled = false; scene.start(); };
+$('play').addEventListener('click', play);
+const storm = () => { if (moving && $('wx').value === 'storm' && !document.hidden) { scene.thunder(); sound.thunder(); } setTimeout(storm, 5000 + Math.random() * 6000); };
+setTimeout(storm, 2500);
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { scene.renderStill(); $('play').hidden = false; $('rare').disabled = true; } else play();
+</script></body></html>

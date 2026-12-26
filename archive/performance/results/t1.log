@@ -1,0 +1,21 @@
+koi
+  1 tabs: procs 1 page 231 gpu 255
+  5 tabs: procs 1 page 506 gpu 722
+  10 tabs: procs 1 page 932 gpu 1335
+  18 tabs: procs 1 page 1571 gpu 2044
+  events lost lost - - - - - - - - - - - - - - - -
+  tab1 after return lost
+clay
+  1 tabs: procs 1 page 196 gpu 193
+  5 tabs: procs 1 page 385 gpu 442
+  10 tabs: procs 1 page 622 gpu 744
+  18 tabs: procs 1 page 1034 gpu 1162
+  events lost lost - - - - - - - - - - - - - - - -
+  tab1 after return lost
+ferroclock
+  1 tabs: procs 1 page 173 gpu 158
+  5 tabs: procs 1 page 400 gpu 313
+  10 tabs: procs 1 page 579 gpu 437
+  18 tabs: procs 1 page 1075 gpu 516
+  events lost lost - - - - - - - - - - - - - - - -
+  tab1 after return lost

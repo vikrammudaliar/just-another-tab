@@ -1,0 +1,6 @@
+sand open render sand/engine.js:504 2006ms | shape sand/dunes.js:44 454ms | settle sand/dunes.js:100 308ms | (program) :-1 221ms | (idle) :-1 69ms | (garbage collector) :-1 63ms | size sand/view.js:93 57ms
+sand run3s drawImage :-1 2588ms | (program) :-1 212ms | settle sand/dunes.js:100 75ms | (idle) :-1 38ms | (garbage collector) :-1 32ms | step sand/engine.js:342 24ms | toBlob :-1 10ms
+paper open sheet paper/engine.js:120 607ms | shadow paper/engine.js:129 426ms | (idle) :-1 367ms | (program) :-1 178ms | lay paper/engine.js:391 169ms | row paper/engine.js:461 135ms | guessLocation src/sun.js:52 16ms
+paper run3s (idle) :-1 1626ms | (program) :-1 1358ms | (garbage collector) :-1 18ms | place paper/engine.js:379 4ms | render paper/engine.js:387 3ms | window.requestAnimationFrame :1 1ms | drawImage :-1 1ms
+shadow open (program) :-1 152ms | (idle) :-1 105ms | render shadow/engine.js:272 101ms | tint shadow/engine.js:105 39ms | guessLocation src/sun.js:52 12ms | texture shadow/engine.js:78 9ms | paperTile src/paper.js:4 8ms
+shadow run3s (program) :-1 1439ms | (idle) :-1 813ms | drawImage :-1 654ms | save :-1 47ms | (garbage collector) :-1 28ms | drawBranch shadow/engine.js:225 12ms | render shadow/engine.js:272 12ms

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Just Another Tab</title>
+<meta name="description" content="Rare things pass through new tabs: a whale, a white stag, a dragon made of wool. Yours are still blank. Free for Chrome, Edge, Brave, Arc and Firefox.">
+<meta name="claude:search" content="A cinematic website for a browser extension that turns every new tab into a living scene. A blank tab gives way to a whale leaping at dusk, then a reel of rare sightings, a countdown to sunset, upcoming dates in the sky, a year of blank tabs, and the real new tab to play with. Product landing page, film trailer.">
+<meta name="theme-color" content="#0b0714">
+<meta property="og:title" content="You just missed a whale.">
+<meta property="og:description" content="It was in a new tab. Yours are still blank.">
+<meta property="og:image" content="film/leap.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="kit/app/icons/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/league-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Just Another Tab","applicationCategory":"BrowserApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS","description":"A new tab that opens on a living scene, in step with your own sky.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<script>
+// the opening starts at first paint: once a visit, and not when motion is unwelcome
+(function(){var b=document.body,s;try{s=sessionStorage.getItem('jat-seen')}catch(e){}
+if(s||location.hash.length>1||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+b.classList.add('opening')})();
+// if the page's script never arrives, the film still plays
+setTimeout(function(){if(window.__jat)return;document.body.classList.remove('opening');var v=document.getElementById('hero-film');v.src='film/sky/summer-dusk.mp4';v.loop=v.autoplay=true},6000)
+</script>
+<a class="skip" href="#get">Skip to install</a>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Just Another Tab, back to the top">
+    <svg viewBox="0 0 70 28" aria-hidden="true"><path d="M2 25 17 9l8 7L36 3l26 22"/><circle cx="64" cy="5" r="3.4"/></svg>
+    <span>just another tab</span>
+  </a>
+  <nav aria-label="Page">
+    <a href="#sightings">Sightings</a>
+    <a href="#tonight">Tonight</a>
+    <a href="#try">Try it</a>
+  </nav>
+  <button class="ear" id="ear" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><g class="waves"><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a7.8 7.8 0 0 1 0 11"/></g><path class="mute" d="m16 9.5 5 5m0-5-5 5"/></svg><span>Sound off</span></button>
+  <a class="cta small" data-cta="sticky" href="#get">Add to Chrome</a>
+</header>
+
+<main>
+  <!-- the opening: a blank tab, then what it could have been -->
+  <section class="hero" id="top">
+    <video class="film" id="hero-film" muted playsinline preload="auto" aria-label="A whale painted in light leaps from the sea"></video>
+    <div class="shade"></div>
+    <div class="blank" aria-hidden="true">
+      <div class="blank-search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>Search or type a URL</div>
+      <div class="blank-tiles"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <p class="sub-line" id="sub-line" aria-hidden="true"></p>
+    <div class="hero-copy">
+      <h1>You just missed a&nbsp;whale.</h1>
+      <p id="hero-line">It was in a new tab. Yours are still&nbsp;blank.</p>
+      <div class="row">
+        <a class="cta" data-cta="hero" href="#get">Add to Chrome, it's free</a>
+        <button class="plain" id="again" type="button">Watch it again, with sound</button>
+      </div>
+      <p class="trust">Free, with no account and no tracking. It can't see the pages you&nbsp;visit.</p>
+    </div>
+  </section>
+
+  <!-- the reel: each shot slides over the last -->
+  <section class="lead" id="sightings">
+    <h2>Rare things pass through. They don't wait for&nbsp;you.</h2>
+    <p>Just Another Tab turns every new tab into a living place. Most of the time it is simply lovely. But in the scenes below, about one new tab in twelve has a visitor on the way, and if you are not there, that's&nbsp;that.</p>
+  </section>
+  <div class="reel" id="reel"></div>
+
+  <!-- the visitor's own sky, counted down -->
+  <section class="tonight" id="tonight">
+    <div class="strips" id="strips" role="group" aria-label="The same place at four hours of the day"></div>
+    <div class="tonight-copy">
+      <h2><span id="next-what">Sunset reaches you in</span> <span class="count" id="count" role="timer" aria-live="off">0:00:00</span></h2>
+      <p id="next-note">A new tab could turn with it. A blank one won't notice.</p>
+    </div>
+  </section>
+
+  <section class="soon" id="soon">
+    <div class="wrap">
+      <h2>Coming to a new tab near&nbsp;you</h2>
+      <p>Real dates, worked out for your part of the world. Each one plays when it happens, and then it's&nbsp;over.</p>
+    </div>
+    <ol class="posters" id="posters" tabindex="0" aria-label="Coming dates"></ol>
+  </section>
+
+  <!-- a year of blank tabs -->
+  <section class="year" id="year">
+    <div class="wrap year-top">
+      <div>
+        <h2><label for="per-day">How many new tabs do you open in a&nbsp;day?</label></h2>
+        <div class="slide"><input type="range" id="per-day" min="5" max="150" step="5" value="40"><output id="per-out" for="per-day">40</output></div>
+      </div>
+      <p class="sum"><b id="sum">14,600</b> <span>blank pages between now and next <span id="next-month">December</span></span></p>
+    </div>
+    <canvas id="wall" role="img" aria-label="A calendar of the next twelve months, one small new tab for each day, turning from blank to a scene"></canvas>
+    <div class="wrap year-foot"><p>One tab for each day of the coming year. <b>They are blank until you change&nbsp;them.</b></p><a class="cta" data-cta="year" href="#get">Add to Chrome, it's free</a></div>
+    <div class="wrap"><p class="trust">No account, no tracking, and it can't see the pages you&nbsp;visit.</p></div>
+  </section>
+
+  <!-- the real new tab, running -->
+  <section class="try" id="try">
+    <div class="wrap try-top">
+      <h2>This isn't a trailer. Touch&nbsp;it.</h2>
+      <p>This is the real new tab, running on this page. <span id="hint"></span></p>
+    </div>
+    <div class="stage" id="stage">
+      <img id="stage-pic" src="img/scenes/clay.webp" alt="">
+      <button class="cta" id="start" type="button">Start it here</button>
+    </div>
+    <div class="wrap controls">
+      <div class="hours" id="hours" role="radiogroup" aria-label="Hour of the day"></div>
+      <button class="plain" id="rare" type="button">Bring on a rare one</button>
+    </div>
+    <div class="picker" id="picker" role="group" aria-label="Choose a scene"></div>
+  </section>
+
+  <!-- the certificate -->
+  <section class="cert">
+    <div class="wrap">
+      <div>
+        <h2>Contains</h2>
+        <ul>
+          <li>Whales, mild peril for krill</li>
+          <li>Your own search engine</li>
+          <li>Your shortcuts, with clean icons</li>
+          <li>Your sunrise, weather and season</li>
+          <li><span class="n">18</span> scenes, <span class="alive">15</span> of them alive</li>
+        </ul>
+      </div>
+      <div class="not">
+        <h2>Does not contain</h2>
+        <ul>
+          <li>Accounts</li>
+          <li>Advertising</li>
+          <li>News, feeds or a to-do list</li>
+          <li>Tracking, here or in the extension</li>
+          <li>A price</li>
+        </ul>
+      </div>
+      <p class="fine">Under 3 MB. Works offline and rests when you leave the tab. If you set a location, only the weather service gets it, rounded to about a kilometre. <a href="privacy.html">Read the privacy policy</a></p>
+    </div>
+  </section>
+
+  <!-- the end -->
+  <section class="end" id="get">
+    <video class="film" muted loop playsinline preload="none" poster="film/golden.jpg" data-src="film/golden.mp4" aria-label="A great golden whale passes beneath a ring of moonlight"></video>
+    <div class="shade"></div>
+    <div class="end-copy">
+      <h2>Don't miss the next&nbsp;one.</h2>
+      <a class="cta big" data-cta="final" href="#get">Add to Chrome, it's free</a>
+      <p class="trust">Free, with no account. It asks for two permissions: to save your settings, and to search with the search engine you already use. It can't see the pages you&nbsp;visit.</p>
+      <p id="final-note">Also for Edge, Brave, Arc and Firefox, on a computer.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="credits">
+  <p class="bill"><i>Your new tab presents</i> Just Another Tab <i>starring</i> The Whale <i>and</i> The White Stag <i>with</i> The Woollen Dragon, The Night Whale <i>and</i> A Tornado <i>as itself</i> <i>weather by</i> Open-Meteo.com <i>stars by</i> d3-celestial, Olaf Frohn <i>place names by</i> GeoNames <i>icons by</i> Lucide <i>and your own sky as</i> The Sky</p>
+  <p class="legal">Weather data by Open-Meteo.com (CC BY 4.0). Place names from GeoNames (CC BY 4.0). Icons by Lucide (ISC). Star data from d3-celestial (BSD). Lettering in League Gothic and Libre Franklin (SIL Open Font License).</p>
+  <p class="legal"><a href="privacy.html">Privacy</a> No cookies here. © <span id="yr">2026</span> Just Another Tab</p>
+</footer>
+
+<div class="dock" id="dock" inert><a class="cta" data-cta="dock" href="#get">Add to Chrome, it's free</a></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-labelledby="sheet-title" hidden>
+  <p id="sheet-title"></p>
+  <p id="sheet-note"></p>
+  <div class="row"><button class="cta small" id="sheet-share" type="button" hidden>Send the link</button><a class="plain" id="sheet-mail" hidden>Email it to yourself</a><button class="plain" id="sheet-copy" type="button" hidden>Copy the link</button><button class="plain" id="sheet-close" type="button">Close</button></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

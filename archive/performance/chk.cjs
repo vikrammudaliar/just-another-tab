@@ -1,0 +1,26 @@
+// behaviour checks: node chk.cjs <dir> <case> <themes>
+const {chromium}=require('/opt/node22/lib/node_modules/playwright');
+const fs=require('fs'),crypto=require('crypto'),path=require('path'),os=require('os'),cp=require('child_process');
+const [,,dir,kase,list]=process.argv;const id=[...crypto.createHash('sha256').update(path.resolve(dir)).digest('hex').slice(0,32)].map(c=>'abcdefghijklmnop'[parseInt(c,16)]).join('');
+const U=t=>'chrome-extension://'+id+'/newtab.html?time=day&wx=clear&season=summer&theme='+t;
+(async()=>{const prof=fs.mkdtempSync(os.tmpdir()+'/prof-');
+const ctx=await chromium.launchPersistentContext(prof,{channel:'chromium',headless:true,viewport:{width:1440,height:900},args:['--disable-extensions-except='+path.resolve(dir),'--load-extension='+path.resolve(dir),'--enable-unsafe-swiftshader','--use-angle=swiftshader']});
+const mem=()=>{const o={p:0,g:0};for(const l of cp.execSync('ps -eo rss,args').toString().split('\n')){if(!l.includes(prof))continue;const mb=parseInt(l.trim())/1024;if(/--extension-process/.test(l))o.p+=mb;else if(/type=gpu/.test(l))o.g+=mb}return `page ${o.p|0} gpu ${o.g|0}`};
+const errs=[];const open=async(t,{hidden=false,fake=true}={})=>{const p=await ctx.newPage();p.on('pageerror',e=>errs.push(t+': '+e.message));
+ await p.addInitScript(({hidden,fake})=>{let h=hidden;Object.defineProperty(document,'hidden',{get:()=>h});window.__vis=x=>{h=x;document.dispatchEvent(new Event('visibilitychange'))};
+  window.__f=0;const R=requestAnimationFrame;window.requestAnimationFrame=cb=>R(t=>{window.__f++;cb(t)});
+  if(fake){const g=WebGL2RenderingContext.prototype.getParameter;WebGL2RenderingContext.prototype.getParameter=function(x){return x===37446?'ANGLE (Apple, Apple M2)':g.call(this,x)}}   // pose as a real card
+ },{hidden,fake});
+ await p.goto(U(t));if(!hidden)await p.waitForFunction(()=>document.body?.dataset.painted&&document.querySelector('.scene.shown'),null,{timeout:60000});else await p.waitForTimeout(700);return p};
+const st=p=>p.evaluate(()=>({live:!!document.querySelector('canvas.live'),rest:!!document.querySelector('.resting'),scenes:document.querySelectorAll('.scene').length,time:document.querySelector('.time')?.textContent,over:document.querySelector('#weather').width,motion:document.body.classList.contains('motion')}));
+for(const t of list.split(',')){
+ if(kase==='crowd'){const ps=[];for(let i=0;i<18;i++){const p=await open(t);await p.waitForTimeout(200);await p.evaluate(()=>__vis(true));ps.push(p);if(i===0||i===4||i===17)console.log(t,i+1,mem())}
+  await ps[0].waitForTimeout(1500);const s=await Promise.all(ps.map(st));console.log(t,'live',s.filter(x=>x.live).length,'resting',s.filter(x=>x.rest).length,mem());
+  await ps[0].screenshot({path:`n/r-${t}-asleep.jpg`,type:'jpeg',quality:50});await ps[0].evaluate(()=>__vis(false));await ps[0].waitForFunction(()=>document.querySelector('canvas.live'),null,{timeout:30000});await ps[0].waitForTimeout(3000);console.log(t,'tab1 back',JSON.stringify(await st(ps[0])));await ps[0].screenshot({path:`n/r-${t}-back.jpg`,type:'jpeg',quality:50});for(const p of ps)await p.close()}
+ if(kase==='rest'){const p=await open(t);await p.waitForTimeout(1500);await p.evaluate(()=>__vis(true));await p.waitForTimeout(31500);const a=await st(p);const t0=Date.now();await p.evaluate(()=>__vis(false));await p.waitForFunction(()=>document.querySelector('canvas.live')&&document.querySelector('.scene.shown canvas.live'),null,{timeout:60000});const ms=Date.now()-t0;await p.waitForTimeout(1500);console.log(t,'asleep',JSON.stringify(a),'back in',ms,JSON.stringify(await st(p)));await p.close()}
+ if(kase==='slow'){let p=await open(t,{fake:false});await p.waitForTimeout(2500);const f=await p.evaluate(()=>__f);await p.waitForTimeout(3000);console.log(t,'slow: frames/3s',await p.evaluate(()=>__f)-f,JSON.stringify(await st(p)));await p.screenshot({path:`n/s-${t}.jpg`,type:'jpeg',quality:55});
+  if(t===list.split(',')[0]){await p.click('.gear');await p.waitForTimeout(400);await p.screenshot({path:'n/s-panel.jpg',type:'jpeg',quality:60});await p.evaluate(()=>(window.__k=!window.__k,document.querySelector('.seg[data-key=move] button[data-v='+(window.__k?'gentle':'still')+']').click()));await p.waitForTimeout(2500);const g=await p.evaluate(()=>__f);await p.waitForTimeout(2000);console.log('  motion on by hand: frames/2s',await p.evaluate(()=>__f)-g,await p.evaluate(()=>document.querySelector('.seg[data-key=move] [aria-pressed=true]').dataset.v));await p.evaluate(()=>(window.__k=!window.__k,document.querySelector('.seg[data-key=move] button[data-v='+(window.__k?'gentle':'still')+']').click()));await p.waitForTimeout(500)}await p.close()}
+ if(kase==='pace'){for(let i=0;i<2;i++){const p=await open(t);await p.waitForTimeout(12500);console.log(t,'tab',i+1,JSON.stringify(await p.evaluate(()=>chrome.storage.local.get('power'))),JSON.stringify(await st(p)));await p.evaluate(()=>__vis(true));await p.close()}}
+ if(kase==='hiddenboot'){const p=await open(t,{hidden:true});const a=await st(p);await p.evaluate(()=>__vis(false));await p.waitForFunction(()=>document.querySelector('.scene.shown'),null,{timeout:30000});console.log(t,JSON.stringify(a),'->',JSON.stringify(await st(p)));await p.close()}
+}
+console.log('errors',JSON.stringify(errs));await ctx.close()})().catch(e=>{console.log('FAIL',kase,e.message.slice(0,400))});

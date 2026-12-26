@@ -1,0 +1,121 @@
+// What stands round the courtyard: houses with tiled roofs and painted walls, the great tree and its platform, the well,
+// palms, a bullock cart, the tulsi, fields, garlands, lamps, bowls of powder. Built once for a season, a festival and an
+// hour, as parts in a Heap (shapes.js); the wind moves the leaves in the shader. Metres, more or less: x to the right,
+// y up, z toward you, the great rangoli's middle at nought.
+
+import { lin, mix } from './light.js';
+import { bone, clamp, cos, hypot, ID, lerp, move, PI, rngOf, sin, size, SKIN as K, spot, TAU, turnX, turnY, turnZ } from './shapes.js';
+
+export const YARD = 9.5;
+/** Where things are, for those who use them. */
+export const PLACE = {
+  tree: [8.1, 0.1], well: [-7.15, 4.0], house: [-9.3, -1.6, 0.62], cart: [7.5, 4.5], tulsi: [-4.9, -5.1], fire: [5.9, 3.7], swing: [6.5, 1.5], porch: [-7.35, -0.35], cow: [6.2, -3.6], drum: [-5.2, 4.9],
+};
+/** What nobody walks through: [x, z, radius]. */
+export const SOLID = [[8.1, 0.1, 1.75], [-7.15, 4.0, 1.05], [-9.7, -1.8, 2.7], [7.8, 4.7, 1.2], [-4.9, -5.1, 0.6]];
+
+const c = lin, at = (x, y, z) => move(ID, x, y, z), WOOD = '#7a4526', DARK = '#4a2716', CHALK = 'chalk';
+const HOUSES = [['#e39a3a', '#b9431f', 'blue'], ['#2f86b8', '#1c4f86', 'marigold'], ['#e0749a', '#a32a5c', 'teal'], ['#58b0a0', '#0f6b62', 'red'], ['#efe0c2', '#b9431f', 'green']];
+
+/** Marigolds and mango leaves on a string from a to b, sagging. */
+export function garland(h, a, b, { sag = 0.3, n = 16, cols = ['orange', 'marigold'], r = 0.05, glow = 0, leaves = true } = {}) {
+  const p = q => [lerp(a[0], b[0], q), lerp(a[1], b[1], q) - sag * 4 * q * (1 - q), lerp(a[2], b[2], q)];
+  for (let i = 0; i <= n; i++) { const v = p(i / n), col = c(cols[i % cols.length]); h.put('bead', size(at(...v), r * (i % 2 ? 1 : 1.15)), col, col, K.plain, { gloss: 0.05, glow, sway: 0.012 }); if (leaves && i % 3 === 1) h.put('leaf', size(turnX(at(v[0], v[1] - r * 0.6, v[2]), PI / 2 + 0.25), r * 2.1, r * 2, r * 4), c('leaf'), c('lime'), K.leaf, { seed: i * 0.37, sway: 0.014 }); }
+}
+/** Pennants of many colours on a cord. */
+function bunting(h, a, b, sag, cols, n, night) {
+  const p = q => [lerp(a[0], b[0], q), lerp(a[1], b[1], q) - sag * 4 * q * (1 - q), lerp(a[2], b[2], q)], yaw = Math.atan2(a[2] - b[2], b[0] - a[0]);
+  for (let i = 0; i < n; i++) { const v = p((i + 0.5) / n), w = p(i / n), z = p((i + 1) / n); h.put('rod', bone(ID, w, z, 0.01), c(CHALK), c(CHALK), K.plain, { gloss: 0 }); h.put('pennant', size(turnY(at(...v), yaw), 0.24, 0.32, 0.24), c(cols[i % cols.length]), c(CHALK), K.plain, { sway: 0.05, seed: i * 0.23, gloss: 0.05 }); if (night) h.put('bead', size(at(...w), 0.045), c('yellow'), c('yellow'), K.plain, { glow: 3.2 }); }
+}
+/** A clay lamp, and where its flame is. */
+export function diya(h, x, y, z, s = 1, lit = true) { h.put('bowl', size(at(x, y, z), 0.105 * s, 0.075 * s, 0.105 * s), c('rust'), c(CHALK), K.plain, { gloss: 0.1 }); if (lit) h.put('flame', size(at(x, y + 0.045 * s, z), 0.032 * s, 0.14 * s, 0.032 * s), c(CHALK), c(CHALK), K.flame, { glow: 1.5, sway: 0.008, seed: (x * 3.7 + z * 1.3 + 90) % 1 }); }
+/** The brass lamp with its five wicks. */
+export function brassLamp(h, x, z, s, lit) { const m = size(at(x, 0, z), s), g = { gloss: 0.9 }, b = c('brass'); h.put('cyl', size(m, 0.2, 0.05, 0.2), b, b, 0, g); h.put('cone', size(move(m, 0, 0.05, 0), 0.16, 0.2, 0.16), b, b, 0, g); h.put('rod', size(m, 0.035, 0.95, 0.035), b, b, 0, g); for (const y of [0.35, 0.55, 0.75]) h.put('bead', size(move(m, 0, y, 0), 0.065), b, b, 0, g); h.put('bowl', size(move(m, 0, 0.88, 0), 0.23, 0.12, 0.23), b, b, 0, g); h.put('flame', size(move(m, 0, 0.98, 0), 0.03, 0.2, 0.03), b, b, 0, g); if (lit) for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; h.put('flame', size(move(m, sin(a) * 0.19, 0.96, cos(a) * 0.19), 0.034, 0.16, 0.034), b, b, K.flame, { glow: 1.6, seed: i / 5, sway: 0.008 }); } }
+
+/** A lantern hung from a crooked pole. */
+function lantern(h, x, z, lamps) { const s = x > 0 ? -1 : 1, X = x + s * 0.42; h.put('limb', bone(ID, [x, 0, z], [x, 2.25, z], 0.05), c(WOOD), c('marigold'), K.wood, { v: 7, gloss: 0.5 }); h.put('limb', bone(ID, [x, 2.2, z], [X, 2.3, z], 0.03), c(WOOD), c(DARK), K.wood); h.put('cyl', size(at(X, 1.86, z), 0.13, 0.27, 0.13), c('#ffb050'), c('#ff8a2a'), 0, { glow: 2.1 }); for (const y of [1.82, 2.11]) h.put('cone', size(at(X, y, z), 0.18, 0.14, 0.18), c('brass'), c('brass'), 0, { gloss: 0.8 }); dark(h, x, z, 0.3, 0.45); lamps.push([X, 1.95, z, 4.6, 'lantern']); }
+
+/** A house: a plinth with a verandah, painted walls, a door, pillars, and a tiled roof. */
+function house(h, x, z, yaw, [wall, trim, door], look, { w = 4.2, d = 2.5, lamps = [], seed = 1, thatch = false } = {}) {
+  const m = turnY(at(x, 0, z), yaw), r = rngOf(seed), P = 0.36, H = 1.95, porch = 1.0, put = (s, q, ...a) => h.put(s, mul_(m, q), ...a), mul_ = (a, b) => { const o = b.slice(); for (let i = 0; i < 4; i++) for (let k = 0; k < 3; k++) o[i * 3 + k] = a[k] * b[i * 3] + a[3 + k] * b[i * 3 + 1] + a[6 + k] * b[i * 3 + 2] + (i === 3 ? a[9 + k] : 0); return o; };
+  put('box', size(at(0, 0, porch * 0.42), w + 0.5, P, d + porch + 0.35), c(trim), c(CHALK), K.wall, { v: 0 }); put('box', size(at(0, P * 0.86, porch * 0.42), w + 0.56, P * 0.17, d + porch + 0.41), c('#c9874a'), c(CHALK), 0, { gloss: 0.15 });
+  for (let i = -5; i <= 5; i++) put('cone', size(turnX(at(i * (w + 0.4) / 11, 0.05, (d + porch + 0.35) / 2 + porch * 0.42 + 0.005), 0), 0.13, 0.2, 0.015), c(CHALK), c(CHALK), 0, { gloss: 0 });
+  put('box', size(at(-w * 0.17, 0, d / 2 + porch * 0.92 + 0.42), 1.15, P * 0.5, 0.42), c('#c9874a'), c(CHALK), 0, { gloss: 0.15 });
+  put('box', size(at(0, P, 0), w, H, d), c(wall), c(trim), K.wall, { v: 2 });
+  // the door, a little open light behind it at night, and a window
+  const dx = -w * 0.17, f = d / 2 + 0.012; put('box', size(at(dx, P, f), 0.98, 1.5, 0.05), c(trim), c(CHALK), 0, { gloss: 0.2 }); put('box', size(at(dx, P, f + 0.02), 0.76, 1.38, 0.06), c(door), c('#3a1c10'), look.dark ? 0 : K.door, look.dark ? { glow: 0 } : { gloss: 0.4 }); if (look.dark) put('box', size(at(dx, P, f + 0.03), 0.66, 1.3, 0.06), c('#ffb347'), c(CHALK), 0, { glow: 1.25 });
+  put('box', size(at(w * 0.27, P + 0.75, f), 0.8, 0.72, 0.05), c(trim), c(CHALK)); put('box', size(at(w * 0.27, P + 0.8, f + 0.02), 0.64, 0.6, 0.05), c(look.dark ? '#ffa93a' : '#2a1512'), c(CHALK), 0, { glow: look.dark ? 1 : 0 }); for (let i = -2; i <= 2; i++) put('box', size(at(w * 0.27 + i * 0.13, P + 0.8, f + 0.05), 0.03, 0.6, 0.03), c(door), c(CHALK));
+  for (let i = 0; i < 4; i++) { const px = lerp(-w / 2 + 0.05, w / 2 - 0.05, i / 3), pz = d / 2 + porch * 0.86; put('cyl', size(at(px, P, pz), 0.085, H - 0.3, 0.085), c(WOOD), c(['marigold', 'teal', 'pink', 'lime'][i]), K.wood, { v: 4, gloss: 0.6 }); put('box', size(at(px, P, pz), 0.26, 0.12, 0.26), c(trim), c(CHALK)); }
+  // the roof: two slopes of curved tiles
+  const top = P + H + 0.98, eave = P + H - 0.36, out = d / 2 + porch + 0.35, back = d / 2 + 0.4, W = w + 0.9, slope = (sgn, run) => { const len = hypot(run, top - eave), pitch = Math.atan2(top - eave, run), q = turnX(turnY(at(0, top, 0), sgn > 0 ? 0 : PI), pitch); put('box', size(move(q, 0, -0.1, len / 2), W, 0.09, len), c(DARK), c(DARK), 0, { gloss: 0 });
+    if (thatch) { for (let j = 0; j < 7; j++) put('box', size(move(q, 0, -0.02 + (6 - j) * 0.004, len * (j + 0.6) / 7), W + 0.1, 0.15, len / 6), c('straw'), c('ochre'), K.straw, { gloss: 0 }); return; }
+    const nx = Math.round(W / 0.27), ny = Math.max(5, Math.round(len / 0.3)); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) put('tile', size(turnX(move(q, (i - (nx - 1) / 2) * W / nx, 0.02, len * (j + 0.5) / ny), 0.09), W / nx * 1.02, 0.17, len / ny * 1.25), c(['#c4502a', '#b5431f', '#d2673a', '#a83c22'][floor_(r() * 4)]), c(DARK), K.tile, { seed: r(), gloss: 0.12 }); };
+  const floor_ = Math.floor; slope(1, out); slope(-1, back); put('limb', bone(ID, [-W / 2 - 0.1, top + 0.03, 0], [W / 2 + 0.1, top + 0.03, 0], 0.13), c('#a83c22'), c(CHALK), 0, { gloss: 0.1 }); for (const s of [-1, 1]) { put('pot', size(at(s * W * 0.46, top + 0.1, 0), 0.13, 0.26, 0.13), c('brass'), c('brass'), 0, { gloss: 0.9 }); }
+  for (const s of [-1, 1]) put('box', size(turnX(at(s * w * 0.499, P + H - 0.1, 0), 0), 0.1, 0.75, d * 0.55), c(wall), c(trim), K.wall, { v: 0 });
+  // marigolds along the eave
+  const e0 = [-w / 2, P + H - 0.34, d / 2 + porch * 0.95], g = { n: 9, sag: 0.16 }; for (let i = 0; i < 3; i++) garland(h, spot(m, [lerp(-w / 2, w / 2, i / 3), e0[1], e0[2]]), spot(m, [lerp(-w / 2, w / 2, (i + 1) / 3), e0[1], e0[2]]), g);
+  if (look.dark) { const l = spot(m, [dx, 1.3, d / 2 + 0.75]); lamps.push([...l, 3.4, 'door']); for (const s of [-1, 1]) { const q = spot(m, [dx + s * 0.72, P, d / 2 + porch * 0.95]); diya(h, ...q, 1.3); } }
+  if (look.festival === 'diwali') for (let i = 0; i < 9; i++) { const q = spot(m, [lerp(-w / 2 - 0.1, w / 2 + 0.1, i / 8), P, d / 2 + porch * 1.05]); diya(h, ...q, 1.25); }
+  h.put('quad', size(turnY(at(x + sin(yaw) * porch * 0.4, 0.006, z + cos(yaw) * porch * 0.4), yaw), w + 1.9, 1, d + porch + 1.8), [0, 0, 0], [0, 0, 0], K.blob, { glow: 0.62, v: 0.3 });
+}
+/** The soft dark where a thing meets the floor. */
+export const dark = (h, x, z, r, a = 0.5, rz = r) => h.put('quad', size(at(x, 0.008, z), r * 2, 1, rz * 2), [0, 0, 0], [0, 0, 0], K.blob, { glow: a });
+
+/** A tree of many leaves on real branches. kind: what it bears; big: the great tree, or a smaller one. */
+function tree(h, x, z, s, look, seed, { fruit = look.bears, leaves = 1000, trunk = 2.0 } = {}) {
+  const r = rngOf(seed), bark = c('#6d4227'), bark2 = c('#8d5c38'), tips = [], limb = (a, dir, len, w, n) => { const b = a.map((v, i) => v + dir[i] * len); h.put('limb', bone(at(x, 0, z), a, b, w * s, w * s), mix(bark, bark2, r() * 0.6), bark, K.wood, { seed: r(), gloss: 0.02 }); if (n === 0) { tips.push([b, 0.95]); return; } const k = n > 1 ? 4 : 3; for (let i = 0; i < k; i++) { const q = i / k * TAU + r() * 1.3, sp = 0.62 + r() * 0.35, d = [dir[0] * 0.5 + cos(q) * sp, dir[1] * 0.5 + 0.32 + r() * 0.2, dir[2] * 0.5 + sin(q) * sp], l = hypot(...d); limb(b, d.map(v => v / l), len * (0.62 + r() * 0.16), w * 0.6, n - 1); } };
+  limb([0, 0, 0], [0.04, 1, 0.02], trunk * s, 0.3, 2); for (let i = 0; i < 6; i++) { const q = i / 6 * TAU + r(); h.put('limb', bone(at(x, 0, z), [0, trunk * s * 0.24, 0], [cos(q) * 0.62 * s, -0.05, sin(q) * 0.62 * s], 0.14 * s), bark, bark, K.wood, { seed: r(), gloss: 0 }); }
+  dark(h, x, z, 1.9 * s, 0.6); const bare = fruit === 'bare', cols = look.tree.map(c); if (bare) { for (const [p] of tips) for (let i = 0; i < 4; i++) { const q = [p[0] + (r() - 0.5) * 0.7 * s, p[1] + r() * 0.55 * s, p[2] + (r() - 0.5) * 0.7 * s]; h.put('limb', bone(at(x, 0, z), p, q, 0.022 * s), bark2, bark, K.wood); h.put('bead', size(at(x + q[0], q[1], z + q[2]), 0.07 * s), c('snow'), c('snow'), 0, { sway: 0.02 }); } return tips.map(([p]) => [x + p[0], p[1], z + p[2]]); }
+  // the crown: a cloud round each tip, dark within, leaves without
+  const R = 0.98 * s, n = Math.round(leaves / tips.length); for (const [p, k] of tips) {
+    h.put('ball', size(at(x + p[0], p[1] + 0.12 * s, z + p[2]), R * k * 0.72, R * k * 0.6, R * k * 0.72), mix(cols[0], [0, 0, 0], 0.35), cols[0], K.powder, { gloss: 0, sway: 0.03 });
+    for (let i = 0; i < n; i++) { const a = r() * TAU, e = Math.asin(lerp(-0.45, 1, r())), d = [cos(a) * cos(e), sin(e), sin(a) * cos(e)], q = R * k * (0.68 + r() * 0.3), v = [x + p[0] + d[0] * q, p[1] + 0.12 * s + d[1] * q * 0.84, z + p[2] + d[2] * q], up = clamp(d[1] * 0.55 + 0.4 + (r() - 0.5) * 0.4), col = up < 0.5 ? mix(cols[0], cols[1], up * 2) : mix(cols[1], cols[2], up * 2 - 1), l = (0.27 + r() * 0.13) * s; h.put('leaf', size(turnZ(turnX(turnY(at(...v), Math.atan2(d[0], d[2]) + (r() - 0.5)), 0.55 - d[1] * 0.75 + (r() - 0.5) * 0.7), (r() - 0.5) * 0.9), l * 0.6, l, l), col, col, K.leaf, { seed: r(), sway: 0.05, gloss: 0.22 });
+      if (i % 9 === 0 && fruit) { const o = v.map((w, j) => w + d[j] * 0.1 * s), F = { mango: ['ball', ['marigold', 'orange'], 0.1, 1.35], guava: ['ball', ['lime', 'yellow'], 0.075, 1.1], kadamba: ['ball', ['orange', 'marigold'], 0.105, 1], jasmine: ['bead', ['chalk', 'chalk'], 0.05, 1], blossom: ['bead', ['blush', 'rose'], 0.06, 1], flame: ['flame', ['orange', 'red'], 0.07, 2.4] }[fruit]; if (F) h.put(F[0], size(at(o[0], o[1] - (F[0] === 'ball' && fruit !== 'kadamba' ? 0.08 * s : 0), o[2]), F[2] * s, F[2] * F[3] * s, F[2] * s), c(F[1][i % 2]), c('yellow'), fruit === 'kadamba' ? K.bloom : 0, { sway: 0.05, gloss: 0.45 }); } } }
+  return tips.map(([p]) => [x + p[0], p[1], z + p[2]]);
+}
+/** A coconut palm. */
+function palm(h, x, z, H, lean, look, seed) {
+  const r = rngOf(seed), n = 9, p = q => [x + lean[0] * q * q, H * q, z + lean[1] * q * q]; for (let i = 0; i < n; i++) h.put('cyl', bone(ID, p(i / n), p((i + 1.08) / n), 0.17 - 0.07 * i / n), mix(c('#8a6446'), c('#6d4a31'), i % 2), c(DARK), K.wood, { seed: r(), gloss: 0 });
+  const t = p(1); for (let i = 0; i < 15; i++) { const a = i / 15 * TAU + r() * 0.3, up = i % 3; h.put('frond', size(turnX(turnY(at(...t), a), [-0.5, -0.05, 0.4][up] + r() * 0.15), 1.9 + r() * 0.4), mix(c('leaf'), c('green'), r()), c('lime'), K.frond, { seed: r(), sway: 0.09, gloss: 0.3 }); } for (let i = 0; i < 6; i++) { const a = i / 6 * TAU; h.put('ball', size(at(t[0] + cos(a) * 0.17, t[1] - 0.17, t[2] + sin(a) * 0.17), 0.13, 0.15, 0.13), c(i % 2 ? '#8aa83a' : '#b5822f'), c(DARK), 0, { sway: 0.03, gloss: 0.4 }); } dark(h, x, z, 0.6, 0.5);
+}
+function well(h, [x, z], look) {
+  h.put('cyl', size(at(x, 0, z), 1.0, 0.09, 1.0), c('#8d7a70'), c('#6b5f5a'), 0, { gloss: 0.1 }); h.put('cyl', size(at(x, 0.08, z), 0.82, 0.62, 0.82), c('#b9a08c'), c('#6b5348'), K.brick, { v: 0, q: [0.2, 18, 9, 0] }); h.put('band', size(at(x, 0.71, z), 0.78, 0.9, 0.78), c('red'), c(CHALK), K.stripes, { q: [0, 0, 16, 0], gloss: 0.4 }); h.put('cyl', size(at(x, 0.625, z), 0.7, 0.1, 0.7), c('#12374a'), c('aqua'), K.water);
+  for (const s of [-1, 1]) h.put('limb', bone(at(x, 0, z), [s * 0.86, 0, 0], [s * 0.7, 2.0, 0], 0.07), c(WOOD), c('marigold'), K.wood, { v: 5, gloss: 0.5 }); h.put('limb', bone(at(x, 0, z), [-0.92, 1.92, 0], [0.92, 1.92, 0], 0.06), c(WOOD), c(DARK), K.wood); h.put('tyre', size(turnX(at(x, 1.72, z), PI / 2), 0.13), c('brass'), c('brass'), 0, { gloss: 0.8 });
+  garland(h, [x - 0.75, 1.85, z + 0.06], [x + 0.75, 1.85, z + 0.06], { n: 12, sag: 0.13 }); dark(h, x, z, 1.55, 0.6);
+}
+function cart(h, [x, z], look) {
+  const m = turnY(at(x, 0, z), -0.7), put = (s, q, a, b, k, o) => h.put(s, q, c(a), c(b), k, o); for (const s of [-1, 1]) { const w = turnZ(move(m, s * 0.72, 0.55, 0), PI / 2); put('tyre', size(w, 0.5), 'red', 'marigold', K.stripes, { q: [0, 0, 12, 0], gloss: 0.5 }); put('bead', size(w, 0.12), 'brass', 'brass', 0, { gloss: 0.8 }); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; put('rod', bone(w, [0, 0, 0], [cos(a) * 0.47, 0, sin(a) * 0.47], 0.032), i % 2 ? 'marigold' : 'teal', DARK, 0, { gloss: 0.5 }); } }
+  put('box', size(move(m, 0, 0.62, 0), 1.2, 0.09, 1.7), WOOD, DARK, K.wood); for (const s of [-1, 1]) { put('box', size(move(m, s * 0.6, 0.68, 0), 0.05, 0.28, 1.7), 'blue', 'marigold', K.stripes, { q: [0, 0, 8, 0], gloss: 0.4 }); put('limb', bone(m, [s * 0.3, 0.62, 0.7], [s * 0.12, 0.32, 2.05], 0.045), WOOD, DARK, K.wood); }
+  const load = look.crop === 'wheat' || look.crop === 'dry' ? ['straw'] : look.festival === 'pongal' ? ['lime'] : null; if (load) h.put('hay', size(move(m, 0, 0.66, 0), 0.62, 0.95, 0.85), c(load[0]), c('ochre'), K.straw, { gloss: 0 }); else for (const [px, pz, a, b] of [[-0.3, -0.5, 'orange', 'marigold'], [0.3, -0.45, 'pink', 'rose'], [-0.28, 0.1, 'yellow', 'chalk'], [0.3, 0.12, 'red', 'orange'], [0, 0.6, 'lime', 'yellow']]) { put('bowl', size(move(m, px, 0.7, pz), 0.28, 0.3, 0.28), 'straw', 'ochre', K.straw, { gloss: 0 }); for (let i = 0; i < 12; i++) { const a_ = i * 2.4, q = 0.2 * Math.sqrt(i / 12); put('ball', size(move(m, px + cos(a_) * q, 0.9 + (1 - i / 12) * 0.1, pz + sin(a_) * q), 0.075, 0.06, 0.075), i % 2 ? a : b, 'yellow', K.bloom, { gloss: 0 }); } }
+  dark(h, x, z, 1.3, 0.6);
+}
+function tulsi(h, [x, z], look) { for (const [w, y, k, d] of [[1.0, 0, 'red', 0.2], [0.76, 0.2, 'chalk', 0.14], [0.6, 0.34, 'teal', 0.42], [0.74, 0.76, 'marigold', 0.12]]) h.put('box', size(at(x, y, z), w, d, w), c(k), c(CHALK), y === 0.34 ? K.rug : 0, { gloss: 0.3 }); const r = rngOf(5); for (let i = 0; i < 70; i++) { const a = r() * TAU, e = r() * 1.5, q = 0.3 * r(); h.put('leaf', size(turnX(turnY(at(x + cos(a) * q, 0.9 + r() * 0.45, z + sin(a) * q), a), -e + 0.3), 0.1, 0.16, 0.17), mix(c('leaf'), c('green'), r()), c('lime'), K.leaf, { seed: r(), sway: 0.02 }); } if (look.dark) diya(h, x, 0.34, z + 0.42, 1.1); dark(h, x, z, 0.95, 0.55); }
+
+/** Rows of what the season grows, over the ground beyond the yard. */
+function field(h, x0, x1, z0, z1, look, seed) {
+  const r = rngOf(seed), kind = look.crop, [a, b, col] = [c(look.land[0]), c(look.land[1]), c(look.land[2])]; if (kind === 'snow') { for (let i = 0; i < 26; i++) h.put('cone', size(at(lerp(x0, x1, r()), 0, lerp(z0, z1, r())), 0.22, 0.2 + r() * 0.15, 0.22), c('snow'), c('snow'), 0, { gloss: 0 }); return; }
+  const tall = { paddy: 0.5, wheat: 0.72, mustard: 0.66, tulip: 0.45, dry: 0.5, kans: 0.95 }[kind] || 0.5; for (let z = z0; z <= z1; z += 0.42) for (let x = x0; x < x1; x += 0.2) { const px = x + (r() - 0.5) * 0.12, pz = z + (r() - 0.5) * 0.12, H = tall * (0.8 + r() * 0.4); if (hypot(px, pz) < 9.2) continue; for (let i = 0; i < 2; i++) h.put('blade', size(turnY(at(px, 0, pz), r() * TAU), 0.085, H, H * 0.55), mix(a, b, r()), b, K.leaf, { seed: r(), sway: 0.075, gloss: 0.1 }); if (kind !== 'paddy' || r() < 0.4) { const top = { wheat: [0.05, 0.17, 'straw'], mustard: [0.085, 0.085, 'yellow'], tulip: [0.075, 0.12, ['pink', 'rose', 'yellow'][Math.floor(r() * 3)]], dry: [0.04, 0.13, 'ochre'], kans: [0.06, 0.34, 'chalk'], paddy: [0.035, 0.13, 'lime'] }[kind]; h.put('bead', size(at(px, H * 0.98, pz), top[0], top[1], top[0]), c(top[2]), col, 0, { sway: 0.08, gloss: 0.05 }); } }
+}
+/** Bowls heaped with the powders the great rangoli is laid from. */
+export function bowls(h, x, z, look, n = 5) { for (let i = 0; i < n; i++) { const a = i / n * TAU + x, px = x + cos(a) * 0.27, pz = z + sin(a) * 0.27; h.put('bowl', size(at(px, 0, pz), 0.14, 0.15, 0.14), c('brass'), c('brass'), 0, { gloss: 0.85 }); h.put('heap', size(at(px, 0.07, pz), 0.12, 0.12, 0.12), c(look.rings[i % 6]), c(CHALK), K.powder); } dark(h, x, z, 0.62, 0.5); }
+
+/** Everything that stands. Returns the lamps ([x, y, z, reach, kind]) and where the tree's branches end. */
+export function village(h, look) {
+  const lamps = [], T = PLACE, r = rngOf(3); house(h, ...T.house.slice(0, 2), T.house[2], HOUSES[0], look, { lamps, seed: 2 }); house(h, 8.4, -7.6, -0.5, HOUSES[2], look, { lamps, seed: 4, w: 4.4 }); house(h, -15.2, -2.6, 0.45, HOUSES[1], look, { lamps, seed: 5 }); house(h, 14.6, -3.2, -0.6, HOUSES[3], look, { lamps, seed: 6 }); house(h, -4.6, -10.6, 0.15, HOUSES[4], look, { lamps, seed: 8, thatch: true });
+  const tips = tree(h, ...T.tree, 1.12, look, 11, { leaves: 1500, trunk: 1.75 }); h.put('cyl', size(at(T.tree[0], 0, T.tree[1]), 1.62, 0.42, 1.62), c('#b9431f'), c(CHALK), K.stripes, { q: [0, 0, 24, 0], gloss: 0.2 }); h.put('cyl', size(at(T.tree[0], 0.36, T.tree[1]), 1.68, 0.12, 1.68), c('#d9a566'), c(CHALK), 0, { gloss: 0.15 }); dark(h, ...T.tree, 2.5, 0.6); for (let i = 0; i < 7; i++) h.put('band', size(at(T.tree[0], 0.72 + i * 0.05, T.tree[1]), 0.36, 0.3, 0.36), c('red'), c('yellow'), K.stripes, { q: [0, 0, 20, 0] });
+  tree(h, -13.4, 3.6, 0.85, { ...look, tree: look.white ? look.tree : ['pine', 'leaf', 'green'] }, 21, { leaves: 500, fruit: look.white ? 'bare' : null }); tree(h, 14.2, 3.4, 0.9, { ...look, tree: look.tree }, 23, { leaves: 600 }); tree(h, 1.5, -11, 0.8, look, 27, { leaves: 400 });
+  palm(h, -10.9, 0.9, 4.2, [1.1, 0.5], look, 1); palm(h, -7.9, -5.9, 4.4, [0.7, 0.9], look, 2); palm(h, 11.6, -1.6, 4.6, [-0.7, 0.8], look, 3); palm(h, -17, 1.4, 4.4, [1, 0.2], look, 4); palm(h, 5.4, -9.2, 4.6, [-0.5, 1.4], look, 6);
+  well(h, T.well, look); cart(h, T.cart, look); tulsi(h, T.tulsi, look); bowls(h, 5.75, -1.7, look); bowls(h, -5.95, -3.4, look); bowls(h, 3.5, 6.75, look, 4);
+  field(h, -4, 4.6, -10, -8.25, look, 7); field(h, 9.6, 19, 5.6, 9, look, 8); field(h, -20, -9.6, 5.4, 9, look, 9); field(h, 11.2, 20, -1.2, 1.6, look, 10);
+  // posts round the yard, strung with pennants
+  const cols = look.rings, post = (a, q = 8.05) => { const p = [sin(a) * q, 0, cos(a) * q]; h.put('limb', bone(ID, p, [p[0], 2.0, p[2]], 0.055), c(WOOD), c('marigold'), K.wood, { v: 6, gloss: 0.5 }); h.put('pot', size(at(p[0], 1.96, p[2]), 0.09, 0.17, 0.09), c('brass'), c('brass'), 0, { gloss: 0.9 }); dark(h, p[0], p[2], 0.3, 0.45); return [p[0], 1.95, p[2]]; };
+  const Rr = [2.45, 2.05].map(a => post(a)), B = [-2.62, -3.02, 2.92].map(a => post(a)); bunting(h, Rr[0], Rr[1], 0.28, cols, 12, look.dark); bunting(h, B[0], B[1], 0.28, cols, 12, look.dark); bunting(h, B[2], Rr[0], 0.3, cols, 14, look.dark);
+  // odds and ends: pots by the wall, a haystack, bushes, stones of the kerb with lamps
+  for (const [x, z, s, k] of [[-7.5, 1.75, 0.27, 'rust'], [-7.05, 2.15, 0.2, 'teal'], [-7.55, 2.35, 0.17, 'marigold'], [-8.3, 2.7, 0.24, 'rust'], [9.6, 3.0, 0.25, 'rust'], [10.0, 3.4, 0.2, 'blue']]) { h.put('pot', size(at(x, 0, z), s, s * 1.65, s), c(k), c('#7c2410'), K.pot, { gloss: 0.35 }); dark(h, x, z, s * 1.7, 0.55); }
+  h.put('hay', size(at(11.2, 0, 3.4), 0.95, 1.7, 0.95), c('straw'), c('ochre'), K.straw, { gloss: 0 }); dark(h, 11.2, 3.4, 1.4, 0.6); const leafy = look.white ? null : look.crop === 'dry' ? ['ochre', 'straw'] : ['leaf', 'green'];
+  if (leafy) for (let i = 0; i < 46; i++) { const a = r() * TAU, q = YARD + 0.5 + r() * 3.4, x = sin(a) * q, z = cos(a) * q; if (z > 6 && Math.abs(x) < 7 || SOLID.some(s => hypot(x - s[0], z - s[1]) < s[2] + 0.4)) continue; const flower = r() < 0.6 ? look.rings[Math.floor(r() * 6)] : null; for (let j = 0; j < 13; j++) { const b = r() * TAU; h.put('leaf', size(turnX(turnY(at(x, 0.02, z), b), -0.5 - r() * 0.7), 0.13, 0.3, 0.34 + r() * 0.2), mix(c(leafy[0]), c(leafy[1]), r()), c('lime'), K.leaf, { seed: r(), sway: 0.03 }); if (flower && j < 4) h.put('ball', size(at(x + cos(b) * 0.2, 0.3 + r() * 0.14, z + sin(b) * 0.2), 0.075, 0.06, 0.075), c(flower), c('yellow'), K.bloom, { sway: 0.03 }); } dark(h, x, z, 0.42, 0.4); }
+  if (look.dark) { const n = look.festival === 'diwali' ? 54 : 26; for (let i = 0; i < n; i++) { const a = (i + 0.5) / n * TAU, q = 7.35; if (Math.abs(a - TAU / 2) > TAU / 2 - 0.62 && look.festival !== 'diwali') continue; diya(h, sin(a) * q, 0, cos(a) * q, 1.2); } for (const a of [-0.8, 0.8, 1.52, -1.5, 2.45, -2.45]) lantern(h, sin(a) * 7.75, cos(a) * 7.75, lamps);
+    if (look.festival === 'diwali') for (let i = 0; i < 30; i++) { const a = (i + 0.5) / 30 * TAU; diya(h, sin(a) * 3.05, 0, cos(a) * 3.05, 1); } brassLamp(h, -5.6, -2.9, 1.15, true); brassLamp(h, 5.5, -2.9, 1.15, true); lamps.push([-5.6, 1.25, -2.9, 2.6, 'brass'], [5.5, 1.25, -2.9, 2.6, 'brass']); }
+  if (look.festival === 'pongal') { for (const [x, s] of [[-1.2, 1], [0, 1.2], [1.2, 1]]) { const z = -6.35; h.put('pot', size(at(x, 0.2, z), 0.3 * s, 0.5 * s, 0.3 * s), c('rust'), c('yellow'), K.pot, { gloss: 0.4 }); h.put('heap', size(at(x, 0.62 * s, z), 0.17 * s, 0.13, 0.17 * s), c(CHALK), c(CHALK), K.powder); for (let i = 0; i < 4; i++) h.put('limb', bone(at(x, 0, z), [cos(i * 1.6) * 0.45, 0.05, sin(i * 1.6) * 0.45], [0, 0.12, 0], 0.05), c(WOOD), c(DARK), K.wood); h.put('flame', size(at(x, 0.05, z + 0.12), 0.14, 0.34, 0.14), c(CHALK), c(CHALK), K.flame, { glow: 1.1, sway: 0.03 }); } for (const a of [-2.62, -3.02, 2.92, 2.05]) for (let i = 0; i < 5; i++) { const x = sin(a) * 8.05 + (r() - 0.5) * 0.3, z = cos(a) * 8.05 + (r() - 0.5) * 0.3; h.put('cyl', bone(ID, [x, 0, z], [x + (r() - 0.5) * 0.4, 2.3, z], 0.045), c('#8a4a7a'), c('lime'), K.wood, { v: 8, sway: 0.02 }); for (let j = 0; j < 4; j++) h.put('blade', size(turnY(at(x, 2.2, z), r() * TAU), 0.08, 0.7, 0.6), c('green'), c('lime'), K.leaf, { seed: r(), sway: 0.08 }); } }
+  return { lamps, tips };
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Falling sand preview</title>
+<meta name="claude:search" content="A live full-screen preview of the Falling sand new-tab scene: great dunes of coloured sand under a plain sky, with sand falling in thin streams, the time written in sand and someone walking the crests. Pick a season, a time of day and the weather, call up a rare sighting, or click to let go of a handful of sand, or press and hold to pour.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500&display=swap">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#f4f4f0;color:#fff;font:500 15px/1.4 Jost,ui-rounded,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+form{position:fixed;left:0;right:0;bottom:0;padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:center;align-items:end}
+label{display:grid;gap:3px;font-size:13px;text-shadow:0 1px 3px #1b2340}
+select,button{font:inherit;font-size:16px;min-height:44px;padding:0 14px;color:#fff;background:#25305ce0;border:0;border-radius:14px;cursor:pointer}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+</style></head><body>
+<canvas id="c" aria-label="The Falling sand scene"></canvas>
+<form>
+<label>Season<select id="season"><option value="cool">Winter, India</option><option value="spring">Spring, India</option><option value="hot">Summer, India</option><option value="monsoon">Monsoon</option><option value="postmonsoon">Post-monsoon</option><option value="winter">Winter</option><option value="plum">Plum blossom</option><option value="sakura">Cherry blossom</option><option value="summer">Summer</option><option value="autumn">Autumn</option></select></label>
+<label>Time<select id="time"><option value="dawn">Dawn</option><option value="day" selected>Day</option><option value="dusk">Dusk</option><option value="night">Night</option></select></label>
+<label>Weather<select id="wx"><option value="clear">Clear</option><option value="cloudy">Cloudy</option><option value="fog">Fog</option><option value="haze">Haze</option><option value="dust">Dust</option><option value="rain">Rain</option><option value="snow">Snow</option><option value="storm">Storm</option></select></label>
+<label>Rare sighting<select id="which"><option value="">Surprise me</option><option value="caravan">Camel caravan</option><option value="mirage" data-time="day">Mirage</option><option value="tornado" data-time="day">Tornado</option><option value="gold">Golden sandfall</option><option value="meteors" data-time="night">Falling stars</option></select></label>
+<button type="button" id="rare">Show it</button>
+<button type="button" id="again">Turn the minute</button>
+<button type="button" id="sound" aria-pressed="false">Turn sound on</button>
+<button type="button" id="play" hidden>Play the motion</button>
+</form>
+<script type="module">
+import { FallingSand } from './engine.js';
+import { Ambience } from './sound.js';
+import theme from './theme.js';
+const $ = id => document.getElementById(id), picks = ['season', 'time', 'wx'], scene = new FallingSand($('c')), sound = new Ambience();
+scene.cue = (name, pan, level) => sound.cue(name, pan, level);
+let ahead = 0;
+const tick = () => { const d = new Date(Date.now() + ahead * 60000); scene.setTime(String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0')); };
+const look = () => Object.fromEntries(picks.map(id => [id, $(id).value]));
+const show = () => { const l = look(); scene.setLook({ ...l, u: 0.4 }); sound.update({ ...l, heavy: false, sounds: theme.sounds }); };
+let moving = false, wait;
+const play = () => { moving = true; $('play').hidden = true; $('rare').disabled = $('again').disabled = false; scene.start(); };
+const begin = kept => {
+  for (const id of picks) { if (kept?.[id]) $(id).value = kept[id]; $(id).addEventListener('change', show); }
+  show(); tick(); setInterval(tick, 1000);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { scene.renderStill(); $('play').hidden = false; $('rare').disabled = $('again').disabled = true; } else play();
+};
+const hot = window.claude?.hot; hot?.snapshot?.(look); if (hot?.ready) hot.ready(begin); else begin();
+const call = () => { if (!moving) return; const o = $('which').selectedOptions[0], at = o.dataset.time; if (at && (at === 'night') !== ($('time').value === 'night')) { $('time').value = at; show(); } scene.sight(o.value || undefined); };
+$('rare').addEventListener('click', call); $('which').addEventListener('change', () => { if ($('which').value) call(); });
+$('play').addEventListener('click', play);
+$('again').addEventListener('click', () => { if (moving) { ahead++; tick(); } });
+$('sound').addEventListener('click', () => { const on = !sound.on; sound.set(on, 0.7); show(); $('sound').textContent = on ? 'Turn sound off' : 'Turn sound on'; $('sound').setAttribute('aria-pressed', on); });
+addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(() => scene.resize(), 120); });
+const storm = () => { if (moving && $('wx').value === 'storm' && !document.hidden) { scene.thunder(); sound.thunder(); } setTimeout(storm, 5000 + Math.random() * 6000); };
+setTimeout(storm, 2500);
+</script></body></html>

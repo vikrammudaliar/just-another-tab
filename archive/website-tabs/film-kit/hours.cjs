@@ -1,0 +1,6 @@
+const {chromium}=require('/opt/node22/lib/node_modules/playwright'),fs=require('fs');fs.mkdirSync('out/st',{recursive:true});
+const J=[];const H=h=>h>=5&&h<7?['dawn',(h-5+.5)/2]:h>=7&&h<17?['day',(h-7+.5)/10]:h>=17&&h<19?['dusk',(h-17+.5)/2]:['night',((h<5?h+24:h)-19+.5)/10];
+for(let h=0;h<24;h++){const [t,u]=H(h);J.push([`h${h}`,{time:t,u,season:'hot',moon:{lit:.85,waxing:true,age:11}}])}
+for(const s of ['winter','plum','sakura','summer','autumn','cool','spring','hot','monsoon','postmonsoon'])J.push(['s-'+s,{time:'day',season:s,u:.5}]);
+for(const w of ['clear','cloudy','fog','haze','dust','rain','snow','storm'])J.push(['w-'+w,{time:'day',season:w==='snow'?'winter':'autumn',u:.45,wx:w}]);
+(async()=>{const b=await chromium.launch();await Promise.all([0,1,2,3].map(async m=>{for(let i=m;i<J.length;i+=4){const [n,look]=J[i];const p=await b.newPage({viewport:{width:1440,height:810}});p.on('pageerror',e=>console.log(n,e.message));await p.goto('http://localhost:8802/rig.html?seed=21');await p.waitForFunction('window.ready');await p.evaluate(l=>mount('silhouette',l),look);await p.evaluate(()=>adv(14*24,1/24));const u=await p.evaluate(()=>grab(.93));fs.writeFileSync(`out/st/${n}.jpg`,Buffer.from(u.split(',')[1],'base64'));await p.close()}}));await b.close()})()

@@ -1,0 +1,4 @@
+sky open render sky/engine.js:171 4394ms | (idle) :-1 159ms | (program) :-1 145ms | link sky/lens.js:159 90ms | noise sky/land.js:12 61ms | mesh sky/land.js:37 52ms | (garbage collector) :-1 48ms
+sky run3s drawImage :-1 3049ms | (program) :-1 93ms | step sky/engine.js:121 9ms | createObjectURL :-1 8ms | texImage2D :-1 4ms | setTransform :-1 2ms | loop src/animate.js:173 2ms
+shadow open render shadow/engine.js:333 160ms | (idle) :-1 139ms | (program) :-1 125ms | tint shadow/engine.js:109 43ms | guessLocation src/sun.js:52 12ms | baseMask shadow/engine.js:135 7ms | texture shadow/engine.js:81 6ms
+shadow run3s (program) :-1 1387ms | drawImage :-1 1218ms | (idle) :-1 373ms | render shadow/engine.js:333 11ms | loop shadow/engine.js:413 6ms | (garbage collector) :-1 4ms | save :-1 3ms

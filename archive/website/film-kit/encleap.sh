@@ -1,0 +1,1 @@
+ffmpeg -loglevel error -y -i out/leap-raw.mp4 -filter_complex "[0]split[a][b];[a]trim=0:10,setpts=PTS-STARTPTS[m];[b]trim=0:0.03,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=1.1,trim=0:1,setpts=PTS-STARTPTS[h];[m][h]xfade=transition=fade:duration=1:offset=9,format=yuv420p" -an -c:v libx264 -preset slow -crf 23 -movflags +faststart web/leap.mp4

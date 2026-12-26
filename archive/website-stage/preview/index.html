@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-preview>
+<head>
+<meta charset="utf-8">
+<title>Just Another Tab</title>
+<meta name="claude:search" content="A cinematic product website for a browser extension that turns every new tab into a living world. A new tab floats on the page with a knitted alpaca stepping out of its frame; scrolling opens it into the real extension, then moves through a koi pond, a whale made of light, a day from sunrise to dusk and a rare white stag. Landing page, scroll storytelling, interactive demo.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Every new tab opens on a living world that keeps your hours, your seasons and your weather. Free for Chrome, Edge, Brave, Arc and Firefox.">
+<meta name="theme-color" content="#c9e4f1">
+<meta property="og:title" content="A new tab worth opening.">
+<meta property="og:description" content="Every new tab opens on a living world that keeps your hours, your seasons and your weather.">
+<meta property="og:image" content="img/wool-day.webp">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="kit/app/icons/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/wool-day.webp" as="image">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Just Another Tab","applicationCategory":"BrowserApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS","description":"A new tab that opens on a living world, in step with your own sky.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<a class="skip" href="#keep">Skip to install</a>
+
+<div class="stage" id="stage">
+  <div class="world" id="w-wool"><img src="img/wool-day.webp" alt=""><video id="v-wool" muted loop playsinline preload="none"></video><div id="tab"></div><div id="swap" aria-hidden="true"></div></div>
+  <div class="world" id="w-pond"><video id="v-pond" muted loop playsinline preload="none" poster="img/pond.webp" src="film/koi.mp4"></video></div>
+  <div class="world" id="w-sea"><video id="v-sea" muted loop playsinline preload="none" poster="img/sea.webp" src="film/clay.mp4"></video><u id="dim"></u></div>
+  <div class="world" id="w-day">
+    <i class="sky dawn"></i><i class="sky noon"></i><i class="sky dusk"></i><i class="sky dark"></i>
+    <b id="sun"></b>
+    <img class="land" data-src="img/land-dawn.webp" alt=""><img class="land" data-src="img/land-day.webp" alt=""><img class="land" data-src="img/land-dusk.webp" alt=""><img class="land" data-src="img/land-night.webp" alt="">
+  </div>
+  <div class="world" id="w-night"><img data-src="img/wool-night.webp" alt=""></div>
+  <video id="whale" muted loop playsinline preload="none" src="film/whale.mp4" aria-hidden="true"></video>
+  <p class="clock" id="clock" aria-hidden="true"></p>
+  <canvas id="c-koi" aria-hidden="true"></canvas>
+  <canvas id="c-alpaca" aria-hidden="true"></canvas>
+  <canvas id="c-stag" aria-hidden="true"></canvas>
+  <canvas id="c-sleep" aria-hidden="true"></canvas>
+</div>
+
+<header class="nav">
+  <a class="mark" href="#top">Just Another Tab</a>
+  <a class="btn small" data-cta="nav" href="#keep">Add to Chrome</a>
+</header>
+
+<main id="main">
+  <section id="top" data-from="0" data-to="1.1"><div class="pin left">
+    <h1>A new tab worth&nbsp;opening.</h1>
+    <p>Every new tab opens on a living world. It keeps your hours, your seasons and your weather.</p>
+    <a class="btn" data-cta="hero" href="#keep">Add to Chrome</a>
+  </div></section>
+
+  <section id="live" data-from="1.1" data-to="2.7"><div class="pin try">
+    <h2>This is the real one. <span>Go on, touch it.</span></h2>
+    <button class="btn" id="another" type="button">Open another</button>
+  </div></section>
+
+  <section id="calm" data-from="2.7" data-to="4.7"><div class="pin right">
+    <h2>Nothing to catch up&nbsp;on.</h2>
+    <p>No feed. No news. No ads. Just a pond, and whoever swims past.</p>
+  </div></section>
+
+  <section id="worlds" data-from="4.7" data-to="7.4"><div class="pin low">
+    <h2>Eighteen worlds. Not one stands&nbsp;still.</h2>
+  </div></section>
+
+  <section id="hours" data-from="7.4" data-to="10.4"><div class="pin top">
+    <p class="time" id="time" aria-hidden="true"></p>
+    <div class="ground"><h2>It keeps your hours.</h2>
+    <p class="line" id="sunline">When your sun goes down, so does the one in your tab.</p></div>
+  </div></section>
+
+  <section id="rare" data-from="10.4" data-to="12.2"><div class="pin left">
+    <h2>One new tab in twelve has a&nbsp;visitor.</h2>
+    <p>A white stag. A dragon made of wool. A great golden whale. They don't stay long.</p>
+  </div></section>
+
+  <section id="keep" data-from="12.2" data-to="13.6"><div class="pin right">
+    <h2>See you in the next&nbsp;tab.</h2>
+    <a class="btn" data-cta="final" href="#keep">Add to Chrome</a>
+    <ul class="facts">
+      <li><b>Free</b>No account, nothing to unlock.</li>
+      <li><b>Private</b>It can't see the pages you visit.</li>
+      <li><b>Light</b>Under 3 MB, and it works offline.</li>
+    </ul>
+  </div></section>
+</main>
+
+<footer>
+  <p>For Chrome, Edge, Brave, Arc and Firefox on a computer.</p>
+  <p><a href="privacy.html">Privacy</a> <span>Weather by <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>. Cities by <a href="https://www.geonames.org/" rel="noopener">GeoNames</a>, CC BY 4.0. Icons by <a href="https://lucide.dev/license" rel="noopener">Lucide</a>. Stars from <a href="https://github.com/ofrohn/d3-celestial" rel="noopener">d3-celestial</a>. <a href="kit/app/fonts/OFL.txt">Font licences</a>.</span></p>
+</footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-labelledby="sheet-title" hidden>
+  <p id="sheet-title"></p><p id="sheet-note"></p>
+  <div><button class="btn" id="sheet-share" type="button" hidden>Send the link</button><a class="btn" id="sheet-mail" hidden>Email it to yourself</a><button class="btn" id="sheet-copy" type="button" hidden>Copy the link</button><button class="btn plain" id="sheet-close" type="button">Close</button></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

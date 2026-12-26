@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Glass garden preview</title>
+<meta name="claude:search" content="A live full-screen preview of the Glass garden new-tab scene: flowers, fruit, vegetables, birds, butterflies and a crab, all in blown glass that glows, swells and cools into shape. Pick a season, a time of day and the weather, blow the garden again, call up a rare sighting, or click a fruit or vegetable: the orange peels, the pomegranate scatters its seeds, the corn pops.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500&display=swap">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#d6e6f1;color:#fff;font:500 15px/1.4 Jost,ui-rounded,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+form{position:fixed;left:0;right:0;bottom:0;padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:center;align-items:end}
+label{display:grid;gap:3px;font-size:13px;text-shadow:0 1px 3px #1b2340}
+select,button{font:inherit;font-size:16px;min-height:44px;padding:0 14px;color:#fff;background:#25305ce0;border:0;border-radius:14px;cursor:pointer}
+button:disabled{opacity:.5}
+@media (max-width:760px){form{flex-wrap:nowrap;overflow-x:auto;justify-content:start}select,button{white-space:nowrap}label,button{flex:none}}
+:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+</style></head><body>
+<canvas id="c" aria-label="The Glass garden scene"></canvas>
+<form>
+<label>Season<select id="season"><option value="cool">Winter, India</option><option value="spring">Spring, India</option><option value="hot">Summer, India</option><option value="monsoon">Monsoon</option><option value="postmonsoon">Post-monsoon</option><option value="winter">Winter</option><option value="plum">Plum blossom</option><option value="sakura">Cherry blossom</option><option value="summer">Summer</option><option value="autumn">Autumn</option></select></label>
+<label>Time<select id="time"><option value="dawn">Dawn</option><option value="day" selected>Day</option><option value="dusk">Dusk</option><option value="night">Night</option></select></label>
+<label>Weather<select id="wx"><option value="clear">Clear</option><option value="cloudy">Cloudy</option><option value="fog">Fog</option><option value="haze">Haze</option><option value="dust">Dust</option><option value="rain">Rain</option><option value="snow">Snow</option><option value="storm">Storm</option></select></label>
+<label>Set one off<select id="fruit"><option value="">Pick a fruit or veggie</option><option value="orange">Orange: peels</option><option value="pomegranate">Pomegranate: scatters its seeds</option><option value="carrot">Carrot: falls into coins</option><option value="cauliflower">Cauliflower: floats up</option><option value="cabbage">Cabbage: opens</option><option value="lemon">Lemon: wheels and juice</option><option value="cactus">Cactus: flowers</option><option value="corn">Corn: pops</option><option value="melon">Melon: cracks and spits pips</option><option value="tomato">Tomatoes: drop and burst</option><option value="strawberry">Strawberry: hearts</option><option value="pineapple">Pineapple: spins and splits</option><option value="cherry">Cherries: swing and clack</option><option value="pumpkin">Pumpkin: has a face</option><option value="grapes">Grapes: bounce away</option><option value="persimmon">Persimmon: lid and sparks</option><option value="aubergine">Aubergines: fan out</option><option value="mushroom">Mushroom: spores</option><option value="dragonfruit">Dragon fruit: splits</option><option value="mango">Mango: turns inside out</option><option value="lychee">Lychee: shell pops off</option><option value="saguaro">Tall cactus: dances</option></select></label>
+<label>Rare sighting<select id="which"><option value="">Surprise me</option><option value="balloon">Blown-glass balloon</option><option value="butterflies">Kaleidoscope of butterflies</option><option value="golden" data-time="day">Golden hummingbird</option><option value="rainbow" data-time="day">Rainbow</option><option value="meteors" data-time="night">Falling stars</option></select></label>
+<button type="button" id="rare">Show it</button>
+<button type="button" id="again">Blow it all again</button>
+<button type="button" id="sound" aria-pressed="false">Turn sound on</button>
+<button type="button" id="play" hidden>Play the motion</button>
+</form>
+<script type="module">
+import { GlassGarden } from './engine.js';
+import { Ambience } from './sound.js';
+import theme from './theme.js';
+import { BEDS } from './beds.js';
+const $ = id => document.getElementById(id), picks = ['season', 'time', 'wx'], scene = new GlassGarden($('c'), { baseTop: () => document.querySelector('form').getBoundingClientRect().top }), sound = new Ambience();
+scene.cue = (name, pan, level) => sound.cue(name, pan, level);
+const look = () => Object.fromEntries(picks.map(id => [id, $(id).value]));
+const show = () => { const l = look(); scene.setLook({ ...l, u: 0.4 }); sound.update({ ...l, heavy: false, sounds: theme.sounds }); };
+let moving = false, wait;
+const play = () => { moving = true; $('play').hidden = true; $('rare').disabled = $('again').disabled = $('fruit').disabled = false; scene.start(); };
+const begin = kept => {
+  for (const id of picks) { if (kept?.[id]) $(id).value = kept[id]; $(id).addEventListener('change', show); }
+  show();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { scene.renderStill(); $('play').hidden = false; $('rare').disabled = $('again').disabled = $('fruit').disabled = true; } else play();
+};
+const hot = window.claude?.hot; hot?.snapshot?.(look); if (hot?.ready) hot.ready(begin); else begin();
+const call = () => { if (!moving) return; const o = $('which').selectedOptions[0], at = o.dataset.time; if (at && (at === 'night') !== ($('time').value === 'night')) { $('time').value = at; show(); } scene.sight(o.value || undefined); };
+$('rare').addEventListener('click', call); $('which').addEventListener('change', () => { if ($('which').value) call(); });
+const kinds = b => [...b.ground, ...b.hang].map(d => d[0]).concat(b.tall.filter(d => d.fruit).map(d => d.fruit[0]));
+const setOff = (kind, tries = 40) => { const all = [...scene.plants, ...scene.fruit].filter(p => scene.kindOf(p)[0] === kind), p = all[all.length > 2 ? 1 : 0]; if (!p) return; if ((p.pic || p.bears).wait || scene.t - p.born < 3.6) { if (tries) setTimeout(setOff, 150, kind, tries - 1); return; } scene.react(p); };
+$('fruit').addEventListener('change', () => {
+  const k = $('fruit').value; if (!k || !moving) return; $('fruit').value = '';
+  if (!kinds(BEDS[$('season').value]).includes(k)) { $('season').value = [...$('season').options].map(o => o.value).find(s => kinds(BEDS[s]).includes(k)); show(); }
+  setOff(k);
+});
+$('play').addEventListener('click', play);
+$('again').addEventListener('click', () => { if (moving) { scene.compose(true); scene.paint(); } });
+$('sound').addEventListener('click', () => { const on = !sound.on; sound.set(on, 0.7); show(); $('sound').textContent = on ? 'Turn sound off' : 'Turn sound on'; $('sound').setAttribute('aria-pressed', on); });
+addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(() => scene.resize(), 120); });
+const storm = () => { if (moving && $('wx').value === 'storm' && !document.hidden) { scene.thunder(); sound.thunder(); } setTimeout(storm, 5000 + Math.random() * 6000); };
+setTimeout(storm, 2500);
+</script></body></html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Koi pond preview</title>
+<meta name="claude:search" content="A live full-screen preview of the Koi pond new-tab scene: koi swimming in rippling water over a pebbled floor, with lily pads, lotuses and reflections of the trees above. Pick a season, a time of day and the weather, click to feed the koi or make one leap, or call up a rare sighting such as a golden dragon.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&family=Jost:wght@500&display=swap">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#1a5650;color:#fff;font:500 15px/1.4 Jost,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+form{position:fixed;left:0;right:0;bottom:0;padding:12px 16px 16px;display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:center;align-items:end;background:#0b2428b0}
+label{display:grid;gap:3px;font-size:13px;padding:0 0 0;color:#fff;width:max-content}
+select,button{font:inherit;font-size:16px;min-height:44px;padding:0 14px;color:#fff;background:#12343ae8;border:0;border-radius:14px;cursor:pointer}
+input{width:130px;height:44px;margin:0;accent-color:#f2744a;cursor:pointer}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid #f2744a;outline-offset:2px}
+#now{position:fixed;top:19%;left:0;right:0;text-align:center;font:500 clamp(64px,11vw,130px)/1 "Shippori Mincho",serif;text-shadow:0 2px 24px #0006;pointer-events:none}
+</style></head><body>
+<canvas id="c" aria-label="The Koi pond scene"></canvas><div id="now"></div>
+<form>
+<label>Season<select id="season"><option value="cool">Winter, India</option><option value="spring">Spring, India</option><option value="hot">Summer, India</option><option value="monsoon">Monsoon</option><option value="postmonsoon">Post-monsoon</option><option value="winter">Winter</option><option value="plum">Plum blossom</option><option value="sakura">Cherry blossom</option><option value="summer" selected>Summer</option><option value="autumn">Autumn</option></select></label>
+<label>Time<select id="time"><option value="dawn">Dawn</option><option value="day" selected>Day</option><option value="dusk">Dusk</option><option value="night">Night</option></select></label>
+<label>Moon<select id="moon"><option value="0.12,1">Thin crescent</option><option value="0.5,1">First quarter</option><option value="0.8,1" selected>Nearly full</option><option value="1,1">Full</option><option value="0.3,0">Waning crescent</option></select></label>
+<label>Hour, early to late<input type="range" id="u" min="0" max="100" value="40"></label>
+<label>Weather<select id="wx"><option value="clear">Clear</option><option value="cloudy">Cloudy</option><option value="fog">Fog</option><option value="haze">Haze</option><option value="dust">Dust</option><option value="rain">Rain</option><option value="snow">Snow</option><option value="storm">Storm</option></select></label>
+<label>Rare sighting<select id="which"><option value="">Surprise me</option><option value="elder">The giant old koi</option><option value="dragon">Golden dragon</option><option value="turtle">Turtle with a garden</option><option value="ducks">Mandarin ducks</option><option value="cranes" data-time="day">Cranes overhead</option><option value="boats" data-time="day">Paper boats</option><option value="lanterns" data-time="night">Floating lanterns</option><option value="stars" data-time="night">Falling stars</option></select></label>
+<button type="button" id="rare">Show it</button>
+<button type="button" id="again">Drop some food</button>
+<button type="button" id="sound" aria-pressed="false">Turn sound on</button>
+<button type="button" id="play" hidden>Play the motion</button>
+</form>
+<script type="module">
+import { KoiPond } from './engine.js';
+import { Ambience } from './sound.js';
+import theme from './theme.js';
+const $ = id => document.getElementById(id), picks = ['season', 'time', 'wx', 'moon', 'u'], scene = new KoiPond($('c')), sound = new Ambience();
+scene.cue = (name, pan, level) => sound.cue(name, pan, level);
+const look = () => Object.fromEntries(picks.map(id => [id, $(id).value]));
+const show = () => { const l = look(); const [lit, waxing] = l.moon.split(',').map(Number); scene.setLook({ ...l, moon: { lit, waxing: !!waxing }, u: l.u / 100 }); sound.update({ ...l, heavy: false, sounds: theme.sounds }); };
+let moving = false, wait, turn = 0;
+const clock = () => { const d = new Date(); $('now').textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }; clock(); setInterval(clock, 1000);
+const play = () => { moving = true; $('play').hidden = true; $('rare').disabled = $('again').disabled = false; scene.start(); };
+const begin = kept => {
+  for (const id of picks) { if (kept?.[id]) $(id).value = kept[id]; $(id).addEventListener(id === 'u' ? 'input' : 'change', show); }
+  show();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { scene.renderStill(); $('play').hidden = false; $('rare').disabled = $('again').disabled = true; } else play();
+};
+const hot = window.claude?.hot; hot?.snapshot?.(look); if (hot?.ready) hot.ready(begin); else begin();
+const set = (id, v) => { if ($(id).value !== v) { $(id).value = v; show(); } };
+const call = () => { if (!moving) return; const o = $('which').selectedOptions[0], night = o.dataset.time === 'night'; if (o.dataset.time && night !== ($('time').value === 'night')) set('time', o.dataset.time); if (['cranes', 'stars'].includes(o.value)) set('wx', 'clear'); if (['turtle', 'ducks', 'boats', 'lanterns'].includes(o.value)) { if ($('season').value === 'winter') set('season', 'autumn'); if ($('wx').value === 'snow') set('wx', 'clear'); } scene.sight(o.value || undefined); };
+$('rare').addEventListener('click', call); $('which').addEventListener('change', () => { if ($('which').value) call(); });
+$('play').addEventListener('click', play);
+$('again').addEventListener('click', () => { if (moving) { const a = turn++ * 2.4; scene.pulse(1, innerWidth * (0.5 + 0.3 * Math.cos(a)), innerHeight * (0.62 + 0.12 * Math.sin(a))); } });
+$('sound').addEventListener('click', () => { const on = !sound.on; sound.set(on, 0.7); show(); $('sound').textContent = on ? 'Turn sound off' : 'Turn sound on'; $('sound').setAttribute('aria-pressed', on); });
+addEventListener('resize', () => { clearTimeout(wait); wait = setTimeout(() => scene.resize(), 120); });
+const storm = () => { if (moving && $('wx').value === 'storm' && !document.hidden) { scene.thunder(); sound.thunder(); } setTimeout(storm, 5000 + Math.random() * 6000); };
+setTimeout(storm, 2500);
+</script></body></html>
