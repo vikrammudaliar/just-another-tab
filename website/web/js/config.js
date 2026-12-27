@@ -1,6 +1,6 @@
 // The store listings. Leave one null until it is live: that browser's buttons then say so instead of leading nowhere.
 export const STORES = {
-  chrome: null,    // the Chrome Web Store listing (also serves Brave, Arc, Opera and Vivaldi)
+  chrome: 'https://chromewebstore.google.com/detail/just-another-tab/gdmimaohelcflhmfhlnioiaaaidmdphf', // the Chrome Web Store listing (also serves Brave, Arc, Opera and Vivaldi)
   edge: null,      // Microsoft Edge Add-ons
   firefox: null,   // Firefox Add-ons (addons.mozilla.org)
 };

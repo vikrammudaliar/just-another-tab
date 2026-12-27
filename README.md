@@ -1,6 +1,6 @@
 # Just Another Tab
 
-**Website:** [justanothertab.com](https://justanothertab.com)
+**[Add to Chrome](https://chromewebstore.google.com/detail/just-another-tab/gdmimaohelcflhmfhlnioiaaaidmdphf)** · **Website:** [justanothertab.com](https://justanothertab.com)
 
 | Folder | What is in it |
 | --- | --- |
@@ -92,6 +92,10 @@
 ![On an ultrawide screen](docs/screenshots/ultrawide.jpg)
 
 ## Install
+
+**[Add it from the Chrome Web Store](https://chromewebstore.google.com/detail/just-another-tab/gdmimaohelcflhmfhlnioiaaaidmdphf)**, for Chrome and other Chromium browsers (Brave, Arc).
+
+### From this repository
 
 **Chrome, Edge, Brave, Arc** (any Chromium browser)
 
