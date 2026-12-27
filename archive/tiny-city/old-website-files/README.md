@@ -216,7 +216,6 @@ Open `newtab.html` from any local web server to work on it in a normal tab (sett
 
 ## Credits
 
-- Design after the *Elsewhere* prototype.
 - Weather data by [Open-Meteo.com](https://open-meteo.com/), licensed CC BY 4.0.
 - Place names from [GeoNames](https://www.geonames.org/) (cities with more than 15,000 people), licensed CC BY 4.0.
 - Icons from [Lucide](https://lucide.dev/), under the ISC licence (portions from Feather, MIT).

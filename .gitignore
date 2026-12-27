@@ -4,3 +4,4 @@ node_modules/
 website/.build/
 website/public/
 .env*
+build/

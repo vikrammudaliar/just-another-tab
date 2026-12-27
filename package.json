@@ -5,8 +5,16 @@
   "type": "module",
   "description": "A calm new-tab page with painted and living scenes that follow your local light, weather and season.",
   "scripts": {
+    "setup": "node tools/setup.mjs",
+    "dev": "node tools/serve.mjs",
+    "new-theme": "node tools/new-theme.mjs",
+    "look": "node tools/look.mjs",
+    "thumb": "node tools/scenes.mjs",
     "test": "node --test test/*.test.js src/themes/*/*.test.js",
     "shots": "node tools/shoot.js",
     "zip": "node tools/zip.js"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

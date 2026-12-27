@@ -1,0 +1,52 @@
+// __NAME__, painted as SVG. The picture is always 900 units tall and W wide, whatever the screen. Leave the middle of the
+// sky calm for the clock. Rain, snow, petals, birds and fireflies are drawn over it by the page, in the palette below.
+
+import { mix, noise1, fbm, rng, f1, defsBuilder, skyOf, temperateOf, quad, moonPath, airVeil, seamless } from '../../lib.js';
+
+const SKY = { dawn: ['#a9b8dc', '#f3cfc0'], day: ['#7fbbe0', '#dcf0f4'], dusk: ['#6d6aa8', '#f4a985'], night: ['#0a1028', '#27335c'] };
+const LAND = { winter: ['#c9d6e4', '#f2f6fa'], plum: ['#a9b39a', '#cfd2bd'], sakura: ['#9cc08a', '#c8dcae'], summer: ['#5f9d6b', '#8fc07a'], autumn: ['#b98a4e', '#dcae62'] };
+const PETALS = { sakura: ['#f6cdd5', '#f1b3c0'], autumn: ['#d6a04a', '#c97b3c'] };
+
+export function paint({ time, wx, SW = 1440, season = 'summer', moon = { lit: 1, waxing: true }, south = false }) {
+  const W = SW, H = 900, night = time === 'night', year = temperateOf(season), D = defsBuilder();
+  const { sky, fog, storm } = skyOf(wx);   // clear, cloudy, rain or snow
+  const grey = night ? '#1c2233' : '#b4bcc6', k = fog ? 0.6 : storm ? 0.7 : { clear: 0, cloudy: 0.35, rain: 0.55, snow: 0.45 }[sky], dull = c => mix(c, grey, k);
+  const [top, low] = SKY[time].map(dull);
+
+  // three rows of hills, the far ones paler
+  let base = `<rect width="${W}" height="${H}" fill="${D.lin([[0, top], [1, low]], 0, 0, 0, 760)}"/>`, skyline = [];
+  const [near, far] = LAND[year];
+  for (let i = 0; i < 3; i++) {
+    const n = noise1(11 + i * 5), pts = [];
+    for (let x = -20; x <= W + 20; x += 10) pts.push([x, 560 + i * 100 - (fbm(n, 3 + x / 900 * (1.4 + i * 0.4)) - 0.5) * 230]);
+    let c = mix(mix(far, SKY[time][1], 0.45), near, i / 2); if (night) c = mix(c, '#0b1230', 0.72);
+    base += `<path d="M-20,${H} L${pts.map(p => p.map(f1).join(',')).join(' L')} L${W + 20},${H} Z" fill="${dull(c)}"/>`;
+    skyline = skyline.length ? skyline.map(([x, y], j) => [x, Math.min(y, pts[j][1])]) : pts;
+  }
+  base += airVeil(D, W, H, wx, time);   // haze and dust
+
+  // the sun or the moon, on a path the page moves it along; it keeps to the right, clear of the clock
+  const path = quad([W * 0.72, time === 'dawn' ? 560 : 260], [W * 0.82, 160], [W * 0.92, time === 'dusk' ? 600 : 260]), at = path(0.5), R = 44;
+  const shown = sky === 'clear' ? 1 : sky === 'cloudy' && !fog ? 0.45 : 0, disc = night ? '#eef1fb' : time === 'day' ? '#fff6dc' : '#ffd9a8';
+  const sun = !shown ? '' : night ? `<path d="${moonPath(at[0], at[1], R, moon, south)}" fill="${disc}" opacity="${shown}"/>` : `<circle cx="${at[0]}" cy="${at[1]}" r="${R}" fill="${disc}" opacity="${shown}"/>`;
+
+  // clouds that travel: the picture repeats every P units
+  const P = W + 400, O = 300, r = rng(3); let clouds = '';
+  D.add('<filter id="soft" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="16 7"/></filter>');
+  for (let i = 0; i < (sky === 'clear' ? 4 : 9); i++) clouds += `<ellipse cx="${f1(-200 + r() * (P + O))}" cy="${f1(70 + r() * 200)}" rx="${f1(90 + r() * 130)}" ry="${f1(14 + r() * 20)}" fill="${night ? '#35426d' : dull('#ffffff')}" opacity="${f1(0.4 + r() * 0.4)}" filter="url(#soft)"/>`;
+
+  return {
+    bg: low,
+    paper: { alpha: 0.25, vignette: 'rgba(0,0,0,0)' },
+    skyMask: `M-400,-400 L${W + 400},-400 L${[...skyline].reverse().map(p => p.map(f1).join(',')).join(' L')} L-400,${f1(skyline[0][1])} Z`,   // the sun and clouds pass behind the hills
+    layers: {
+      base: { bbox: [0, 0, W, H], svg: base },
+      sun: { bbox: [at[0] - R * 1.4, at[1] - R * 1.4, R * 2.8, R * 2.8], svg: sun, key: night ? 'm' + moon.bucket + (south ? 's' : '') : '' },
+      clouds: { bbox: [-200, 0, P, 330], svg: seamless(D, clouds, -200, P, O), res: 0.5, loop: Math.round(P / 5) },
+    },
+    defs: D.list.join(''),
+    sun: { at, path, glow: shown ? { r: R * 5, stops: [[0, disc, 0.4 * shown], [1, disc, 0]] } : null },
+    anchors: { water: null, line: null, lantern: null, tips: [], leaves: null, birds: [W * 0.4, 260], lights: [], stars: [], fireflies: [W * 0.1, 700, W * 0.8, 160] },
+    palette: { rain: night ? '#a9b8d8' : '#6b7c96', snow: '#ffffff', petals: PETALS[year] || [], petalKind: { sakura: 'petal', autumn: 'leaf' }[year] || 'none', ripple: '#ffffff', bird: dull(near), lantern: '#ffd28a', flash: '#ffffff' },
+  };
+}

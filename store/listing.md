@@ -204,7 +204,6 @@ Everything needed to submit Just Another Tab 0.17.1 to the Chrome Web Store, Mic
 
 ## Release notes, 0.9.0
 
-- Elsewhere is now **Just Another Tab**.
 - Flat hills has been retired; anyone who had it chosen gets Misty peaks. Eight scenes remain.
 - India's seasons are named in English: winter, spring, summer, monsoon and post-monsoon. The details card names the star the sun is passing (Spica, Arcturus, the Pleiades...) in English.
 
@@ -248,7 +247,7 @@ Everything needed to submit Just Another Tab 0.17.1 to the Chrome Web Store, Mic
 
 ## Release notes, 0.3.0
 
-- Now **Elsewhere**, with the prototype's layout: the name and the weather along the top; a large clock, the date and "Search or wander" in the middle; the scene, shortcuts, Clear view and Scenes along the bottom.
+- A new layout: the name and the weather along the top; a large clock, the date and "Search or wander" in the middle; the scene, shortcuts, Clear view and Scenes along the bottom.
 - A new default scene, **Ink mountains**.
 - Search with the browser's default engine, or type an address; press / to start.
 - Shortcuts you can add and remove.

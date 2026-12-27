@@ -97,16 +97,26 @@
 
 ### From this repository
 
+You need [Node](https://nodejs.org) 22 or newer. The whole repository is about 1 GB, mostly videos, so this fetches only the extension:
+
+```sh
+git clone --depth 1 --filter=blob:none --sparse https://github.com/vikrammudaliar/just-another-tab
+cd just-another-tab
+git sparse-checkout set src styles fonts icons tools test .claude .github
+npm run setup
+```
+
+Setup runs the tests and makes a clean copy to load, in `build/just-another-tab`. Working with an AI agent? Ask it to "set up Just Another Tab": the repository has skills for that and for making themes.
+
 **Chrome, Edge, Brave, Arc** (any Chromium browser)
 
-1. Download or clone this repository.
-2. Open `chrome://extensions` (`edge://extensions` in Edge) and turn on **Developer mode**.
-3. Click **Load unpacked** and choose the `just-another-tab` folder (the one with `manifest.json`).
-4. Open a new tab. If the browser asks whether to keep the changed new tab page, keep it.
+1. Open `chrome://extensions` (`edge://extensions` in Edge) and turn on **Developer mode**.
+2. Click **Load unpacked** and choose the `build/just-another-tab` folder.
+3. Open a new tab. If the browser asks whether to keep the changed new tab page, keep it.
 
 **Firefox** (140 or newer)
 
-Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and pick `manifest.json`. (A permanent Firefox install needs the add-on to be signed through addons.mozilla.org.)
+Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and pick the `manifest.json` in that folder. (A permanent Firefox install needs the add-on to be signed through addons.mozilla.org.)
 
 To package it for a store, run `npm run zip` and upload `dist/just-another-tab-<version>.zip`. Everything else a listing needs is in [`store/`](store/listing.md).
 
@@ -130,7 +140,7 @@ The gear in the top-right corner opens the settings; the speaker beside it turns
 
 ## Themes
 
-Every scene is a theme, and every theme is a plug-in: a folder in [`src/themes`](src/themes) holds its description (`theme.js`), its painter or engine, its thumbnail and any tests of its own. The rest of the extension never names a theme; it reads them from [`src/themes/index.js`](src/themes/index.js), the one list of what is installed. To add a theme, put its folder there and list it; to remove one, delete both (anyone who had it chosen gets the default). `npm test` checks every listed theme against the contract, which is written up in [`src/themes/README.md`](src/themes/README.md), and `node tools/scenes.mjs <id>` photographs its thumbnail.
+Every scene is a theme, and every theme is a plug-in: a folder in [`src/themes`](src/themes) holds its description (`theme.js`), its painter or engine, its thumbnail and any tests of its own. The rest of the extension never names a theme; it reads them from [`src/themes/index.js`](src/themes/index.js), the one list of what is installed. To start one of your own, run `npm run new-theme -- my-theme "My theme"`; to share it, see [CONTRIBUTING.md](CONTRIBUTING.md). To remove one, delete its folder and its lines there (anyone who had it chosen gets the default). `npm test` checks every listed theme against the contract, which is written up in [`src/themes/README.md`](src/themes/README.md), `npm run look -- <id>` pictures a theme in every hour, weather and season, and `npm run thumb -- <id>` takes its thumbnail.
 
 ## Privacy
 
@@ -226,9 +236,13 @@ node tools/privacy.mjs                       # PRIVACY.md → store/privacy.html
 npm run zip                                  # dist/just-another-tab-<version>.zip
 ```
 
-Open `newtab.html` from any local web server to work on it in a normal tab (settings then live in `localStorage`). These URL parameters help when designing: `?theme=<id>` (any installed theme, such as `koi`), `&time=dawn|day|dusk|night`, `&wx=clear|cloudy|fog|haze|dust|rain|snow|storm`, `&season=winter|plum|sakura|summer|autumn|cool|spring|hot|monsoon|postmonsoon` (the last five are India's), `&u=0.8` (how far through the phase the light is), `&clear=1` (only the painting), `&still=1` (no motion), `&at=2026-10-19T13:02` (fixed clock, which also sets the moon), `&place=Hyderabad&temp=32`.
+Run `npm run dev` and open the address it prints to work on the page in a normal tab (settings then live in `localStorage`). These URL parameters help when designing: `?theme=<id>` (any installed theme, such as `koi`), `&time=dawn|day|dusk|night`, `&wx=clear|cloudy|fog|haze|dust|rain|snow|storm`, `&season=winter|plum|sakura|summer|autumn|cool|spring|hot|monsoon|postmonsoon` (the last five are India's), `&u=0.8` (how far through the phase the light is), `&clear=1` (only the painting), `&still=1` (no motion), `&at=2026-10-19T13:02` (fixed clock, which also sets the moon), `&place=Hyderabad&temp=32`.
 
 [TESTING.md](TESTING.md) is the checklist for real browsers.
+
+## Contributing
+
+Make a theme and send it: [CONTRIBUTING.md](CONTRIBUTING.md) shows how, from a working example to a pull request.
 
 ## Licence
 
@@ -236,7 +250,6 @@ Open `newtab.html` from any local web server to work on it in a normal tab (sett
 
 ## Credits
 
-- Design after the *Elsewhere* prototype.
 - Weather data by [Open-Meteo.com](https://open-meteo.com/), licensed CC BY 4.0.
 - Place names from [GeoNames](https://www.geonames.org/) (cities with more than 15,000 people), licensed CC BY 4.0.
 - Icons from [Lucide](https://lucide.dev/), under the ISC licence (portions from Feather, MIT).

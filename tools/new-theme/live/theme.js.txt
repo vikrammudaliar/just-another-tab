@@ -1,0 +1,22 @@
+// __NAME__: a live theme. engine.js draws every frame on a canvas; the colours here show before its first one.
+// Everything a theme can say about itself is in src/themes/README.md.
+
+const GROUND = { dawn: '#e9c9c0', day: '#bfe0ee', dusk: '#e8a487', night: '#141c38' };
+
+export default {
+  id: '__ID__',
+  name: '__NAME__',
+  line: 'Hills and drifting seeds; click to scatter them',   // one line for the Scenes drawer: what it is, and what a click does
+  kind: 'live',
+  tone: time => (time === 'night' ? 'light' : 'dark'),   // the colour of the words over it
+  sounds: { wild: true, voices: ['__VOICE__'] },   // must differ from every other theme's
+  clock: { font: 'Clock Jost', weight: 300, track: '0em', size: 1 },
+  paint: ({ time, wx, season, moon }) => ({
+    live: true,
+    look: { time, wx, season, moon },   // handed to the engine's setLook()
+    bg: GROUND[time],
+  }),
+  engine: () => import('./engine.js').then(m => m.__CLASS__),
+  thumb: new URL('./thumb.jpg', import.meta.url).href,
+  preview: { query: 'time=day&wx=clear&season=summer&u=0.4' },   // how npm run thumb photographs it
+};

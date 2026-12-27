@@ -1,0 +1,15 @@
+// __NAME__: a painted theme. paint.js draws it once as SVG; the page keeps the picture, and moves the sun and clouds.
+// Everything a theme can say about itself is in src/themes/README.md.
+import { paint } from './paint.js';
+
+export default {
+  id: '__ID__',
+  name: '__NAME__',
+  line: 'Soft hills under a wide sky',   // one line for the Scenes drawer
+  kind: 'painted',
+  sounds: { wild: true, voices: ['__VOICE__'] },   // must differ from every other theme's
+  clock: { font: 'Clock Jost', weight: 300, track: '0em', size: 1 },
+  paint,
+  thumb: new URL('./thumb.jpg', import.meta.url).href,
+  preview: { query: 'time=day&wx=clear&season=summer&u=0.4' },   // how npm run thumb photographs it
+};

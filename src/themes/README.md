@@ -2,9 +2,12 @@
 
 Every scene in Just Another Tab is a theme, and every theme is a plug-in: one folder here holds everything it needs. The rest of the extension never names a theme; it reads what it needs from the folder's `theme.js`.
 
-- **Add a theme:** put its folder here and add one line to [`index.js`](index.js). Its thumbnail appears in the Scenes drawer, it can be chosen in Settings, and `npm test` checks it against the contract below.
+- **Add a theme:** `npm run new-theme -- my-theme "My theme"` starts one from a working example (add `--painted` for a painted one). By hand: put its folder here, then import and list it in [`index.js`](index.js). Its thumbnail appears in the Scenes drawer, it can be chosen in Settings, and `npm test` checks it against the contract below.
 - **Remove a theme:** delete its folder and its line in `index.js`. Anyone who had it chosen gets the default (the first theme in the list).
-- **Thumbnails and still pictures:** `node tools/scenes.mjs <id>` photographs a theme as its `preview` asks and writes `thumb.jpg` (and `still.jpg`) into its folder.
+- **Thumbnails and still pictures:** `npm run thumb -- <id>` photographs a theme as its `preview` asks and writes `thumb.jpg` (and `still.jpg`) into its folder.
+
+- **See it in everything:** `npm run look -- <id>` pictures it in every hour, weather and season on one sheet, and clicks about in it to find errors.
+- **Share it:** [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 ## A folder
 
