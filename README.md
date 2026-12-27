@@ -7,7 +7,7 @@
 | `src`, `styles`, `fonts`, `icons`, `manifest.json`, `newtab.html` | The extension |
 | `dist` | The packed extension, and its copy for the website |
 | `website` | The live website: source, build and Cloudflare settings |
-| `videos` | Five launch videos, and the full-quality films behind the website |
+| `videos` | Nineteen launch videos, one for each scene, and the full-quality films behind the website |
 | `store`, `chrome-web-store` | Listing text and pictures for the stores |
 | `site` | The first website, no longer used |
 | `archive` | Earlier versions and working files |
