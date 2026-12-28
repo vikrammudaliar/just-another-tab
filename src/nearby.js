@@ -1,6 +1,7 @@
 // Names the place at some coordinates (from "Use my location") without asking any service: the nearest town or city
 // in a list of every one of 15,000 people or more (src/places.js, from GeoNames), preferring a big city close by to the
-// small town next door, so a suburb is named for its city.
+// small town next door, so a suburb is named for its city. Also finds a city by name in the same list, for a browser that
+// has not been allowed to send anything yet (src/consent.js).
 
 let table = null;
 
@@ -29,4 +30,19 @@ export async function placeNear(lat, lon) {
     if (s < score) { score = s; best = p; }
   }
   return best ? best.name + ', ' + best.country : null;
+}
+
+const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[‘’ʻʼ`]/g, "'").toLowerCase();
+
+/** Places whose name starts with the words typed ("sao pau" finds São Paulo), biggest first; a country may follow a comma. */
+export async function findPlaces(query, n = 6) {
+  const [name, country = ''] = plain(query).split(',').map(s => s.trim());
+  if (name.length < 2) return [];
+  const found = [];
+  for (const p of await load()) {   // the list is largest first
+    if (!plain(p.name).startsWith(name) || !plain(p.country).startsWith(country)) continue;
+    found.push({ name: p.name, detail: p.country, lat: p.lat, lon: p.lon });
+    if (found.length === n) break;
+  }
+  return found;
 }

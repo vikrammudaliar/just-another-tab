@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Just Another Tab",
   "short_name": "Just Another Tab",
-  "version": "0.17.1",
+  "version": "0.17.2",
   "description": "A calm new tab: painted and living scenes that follow your local light, weather and season, with search and shortcuts.",
   "chrome_url_overrides": { "newtab": "newtab.html" },
   "permissions": ["storage", "search"],

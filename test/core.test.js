@@ -67,3 +67,26 @@ test('a guessed location comes from the time zone', () => {
   const g = guessLocation(new Date());
   assert.equal(g.guessed, true); assert.ok(g.lon >= -180 && g.lon <= 180);
 });
+
+test('a city is found by name in the list inside the extension', async () => {
+  const { findPlaces } = await import('../src/nearby.js');
+  assert.deepEqual((await findPlaces('mumbai')).map(p => [p.name, p.detail])[0], ['Mumbai', 'India']);
+  assert.equal((await findPlaces('sao pau'))[0].name, 'São Paulo');
+  assert.equal((await findPlaces("xi'an"))[0].detail, 'China');
+  assert.equal((await findPlaces('london, can'))[0].detail, 'Canada');
+  assert.deepEqual(await findPlaces('x'), []);
+  assert.ok((await findPlaces('san')).length <= 6);
+});
+
+test('nothing typed in the city search leaves the browser before it may', async () => {
+  // consent.js reads the browser's permissions once, so each answer needs its own copy of the modules
+  const url = new URL('../src/weather.js', import.meta.url).href;
+  const run = allowed => new Promise((resolve, reject) => {
+    const code = `let sent = 0; globalThis.fetch = async () => { sent++; return { ok: true, json: async () => ({ results: [] }) }; };
+      globalThis.browser = { permissions: { getAll: async () => ({ data_collection: ${JSON.stringify(allowed)} }) } };
+      const { searchPlaces } = await import(${JSON.stringify(url)}); const r = await searchPlaces('Mumbai'); console.log(JSON.stringify([sent, r.length > 0]));`;
+    import('node:child_process').then(({ execFile }) => execFile(process.execPath, ['--input-type=module', '-e', code], (e, out) => (e ? reject(e) : resolve(JSON.parse(out)))));
+  });
+  assert.deepEqual(await run([]), [0, true]);
+  assert.deepEqual(await run(['locationInfo']), [1, false]);
+});

@@ -3,6 +3,7 @@
 
 import { load, save } from './store.js';
 import { maySendLocation } from './consent.js';
+import { findPlaces } from './nearby.js';
 
 const TTL = 30 * 60000;
 const round = v => Math.round(v * 100) / 100;
@@ -29,10 +30,11 @@ export async function currentWeather(location, { force = false } = {}) {
   }
 }
 
-/** Place search for the settings panel. */
+/** Place search for the settings panel. What is typed there says where someone is, so it stays here until it may be sent. */
 export async function searchPlaces(query) {
   const q = query.trim();
   if (q.length < 2) return [];
+  if (!(await maySendLocation())) return findPlaces(q);
   const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=en&format=json`);
   if (!res.ok) return [];
   const { results = [] } = await res.json();

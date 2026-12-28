@@ -1,6 +1,6 @@
 # Just Another Tab privacy policy
 
-*Last updated: 26 December 2026*
+*Last updated: 28 December 2026*
 
 Just Another Tab is a browser extension that replaces your new tab page with a painted scene that follows your local time, weather and season, with a search box and shortcuts. It has no account, no analytics, no advertising and no tracking. The developer receives no data from it.
 
@@ -23,7 +23,7 @@ What you type in the search box is handed to your browser's own default search e
 Besides searches, Just Another Tab talks to one service, [Open-Meteo](https://open-meteo.com/), a free weather service, and only when you use the location features:
 
 - **Weather:** your latitude and longitude, **rounded to about one kilometre**, are sent to `api.open-meteo.com` to get the current weather and the next few hours. This happens about once every 30 minutes at most while new tabs are being opened, and when you change the location.
-- **City search:** when you type in the settings' city search box, what you type is sent to `geocoding-api.open-meteo.com` to find matching places.
+- **City search:** when you type in the settings' city search box, what you type is sent to `geocoding-api.open-meteo.com` to find matching places. In Firefox, until you allow the extension to send your location, the search looks in the list of towns and cities inside the extension instead, and nothing is sent.
 
 Nothing else is sent: no browsing history, no identifiers, no settings, no shortcuts. Open-Meteo's terms and privacy policy are at <https://open-meteo.com/en/terms>.
 

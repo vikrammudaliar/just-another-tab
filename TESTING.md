@@ -25,6 +25,7 @@ The automated checks run in headless Chromium, which has no GPU, no speakers and
 - After 0.17.1: Silhouettes' animals given things to do, reactions to the weather and a synthesized call each: followed for four simulated minutes in five seasons through every weather with thunder and clicks: no errors, none off its place. All 26 calls, the hooves and the shake rendered and measured: none silent, none clipping. About 2 to 3.5 ms a frame without a GPU.
 - After 0.17.1: Silhouettes redrawn (a land and colours for each season, new animals): drawn in all ten seasons at every hour, in every weather, at 800x1000, 1440x900 and 2560x1080, and followed for fifteen simulated minutes in five seasons with every animal clicked: no errors. About 3 to 4 ms a frame without a GPU.
 - `web-ext lint` (Mozilla's linter): no errors.
+- 0.17.2: in Firefox 162 (Linux, no graphics card) every scene by day and night with sound on and clicks: no errors. In 162 and 140: the new tab, both location prompts allowed and refused, search. A city typed before the location permission is given sends nothing. The weather itself was not seen there (the service was out of reach).
 
 ## Install
 
